@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minji Kim — 3D Artist</title>
+  <meta name="description" content="3D artist based in Seoul. Character and hard-surface modeling.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#top">MINJI KIM</a>
+    <nav aria-label="주 메뉴">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <p class="mono clock">SEOUL <span id="clock">--:--</span></p>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="mono hero-top"><span>Portfolio — 2026</span><a href="#work">Selected work ↓</a></div>
+      <div class="hero-main">
+        <div class="hero-left">
+          <h1 class="hero-name" aria-label="Minji Kim">
+            <span class="w"><span>M</span><span>I</span><span>N</span><span>J</span><span>I</span></span>
+            <span class="w"><span>K</span><span>I</span><span>M</span></span>
+          </h1>
+          <div class="hero-info">
+            <p class="hero-role">3D Artist<br><span>Character &amp; Hard Surface</span></p>
+            <dl class="hero-meta">
+              <div><dt>Based</dt><dd>Seoul, KR</dd></div>
+              <div><dt>Tools</dt><dd>Blender · ZBrush · Substance</dd></div>
+              <div><dt>Status</dt><dd><i class="dot" aria-hidden="true"></i>Open to internships 2027</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="viewer terrain">
+          <div class="v-bar">
+            <span class="v-info mono">Terrain_01 · Wireframe</span>
+            <span class="v-status mono">Perspective</span>
+          </div>
+          <div class="v-canvas"><canvas id="terrain" aria-hidden="true"></canvas></div>
+        </div>
+      </div>
+      <div class="marquee mono" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Modeling</span><span>Sculpting</span><span>Retopology</span><span>Texturing</span><span>Look-dev</span><span>Rendering</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="work">
+      <div class="work-head">
+        <h2>Work <sup class="mono">06</sup></h2>
+        <div class="progress" aria-hidden="true"><span></span></div>
+        <div class="arrows">
+          <button type="button" class="prev" aria-label="이전 작품">←</button>
+          <button type="button" class="next" aria-label="다음 작품">→</button>
+        </div>
+      </div>
+      <ol class="track" aria-label="작품 목록">
+      <li>
+        <a class="card" href="#p2">
+          <span class="thumb">
+            <img src="images/works/p2.jpg" alt="T자 포즈로 선 배달 라이더 3D 캐릭터">
+            <img class="hover" src="images/works/p2-wire.jpg" alt="" loading="lazy">
+          </span>
+          <span class="meta">
+            <span class="no">01</span>
+            <span class="title">Rider</span>
+            <span class="tag">Character</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="#p1">
+          <span class="thumb">
+            <img src="images/works/p1.jpg" alt="스튜디오 배경 위 올리브그레이 휴대용 녹음기">
+            <img class="hover" src="images/works/p1-wire.jpg" alt="" loading="lazy">
+          </span>
+          <span class="meta">
+            <span class="no">02</span>
+            <span class="title">Field Recorder</span>
+            <span class="tag">Product</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="#p4">
+          <span class="thumb">
+            <img src="images/works/p4.jpg" alt="어두운 스튜디오 배경 위 배달용 전기 스쿠터">
+            <img class="hover" src="images/works/p4-wire.jpg" alt="" loading="lazy">
+          </span>
+          <span class="meta">
+            <span class="no">03</span>
+            <span class="title">Courier</span>
+            <span class="tag">Hard Surface</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="#p6">
+          <span class="thumb">
+            <img src="images/works/p6.jpg" alt="스튜디오 배경 위 크롬 상판의 35mm 필름 카메라" loading="lazy">
+            <img class="hover" src="images/works/p6-wire.jpg" alt="" loading="lazy">
+          </span>
+          <span class="meta">
+            <span class="no">04</span>
+            <span class="title">Rangefinder</span>
+            <span class="tag">Hard Surface</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="#p3">
+          <span class="thumb">
+            <img src="images/works/p3.jpg" alt="오후 햇빛이 드는 방의 이끼색 라운지 체어" loading="lazy">
+            <img class="hover" src="images/works/p3-wire.jpg" alt="" loading="lazy">
+          </span>
+          <span class="meta">
+            <span class="no">05</span>
+            <span class="title">Lounge Chair</span>
+            <span class="tag">Furniture</span>
+          </span>
+        </a>
+      </li>
+      <li>
+        <a class="card" href="#p5">
+          <span class="thumb">
+            <img src="images/works/p5.jpg" alt="호두나무 판 위의 도자기 세 점과 룩뎁 구" loading="lazy">
+            <img class="hover" src="images/works/p5-wire.jpg" alt="" loading="lazy">
+          </span>
+          <span class="meta">
+            <span class="no">06</span>
+            <span class="title">Glaze Study</span>
+            <span class="tag">Look-dev</span>
+          </span>
+        </a>
+      </li>
+      </ol>
+    </section>
+
+    <section id="about" class="about">
+      <h2 class="sec">About</h2>
+      <p class="about-lead">캐릭터 · 오브젝트 제작</p>
+      <div class="about-grid">
+        <div>
+          <h3 class="mono">Software</h3>
+          <ul class="rows">
+            <li><span>Blender</span><span class="mono">Modeling · Cycles</span></li>
+            <li><span>Unreal Engine 5</span><span class="mono">Real-time</span></li>
+            <li><span>Substance 3D Painter</span><span class="mono">Texturing</span></li>
+            <li><span>ZBrush</span><span class="mono">Sculpt</span></li>
+            <li><span>Marvelous Designer</span><span class="mono">Cloth</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mono">Experience</h3>
+          <ul class="rows">
+            <li><span>졸업 준비 전시 — 3D 부문</span><span class="mono">2026</span></li>
+            <li><span>가구 브랜드 상세 렌더 외주</span><span class="mono">2025</span></li>
+            <li><span>Blender Korea 월간 챌린지 선정</span><span class="mono">2025</span></li>
+            <li><span>시각디자인 전공</span><span class="mono">2023—</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 class="sec">Contact</h2>
+      <a class="mail" href="mailto:hello@minjikim.kr">hello@minjikim.kr</a>
+      <ul class="links mono">
+        <li><a href="https://www.artstation.com/" target="_blank" rel="noopener">ArtStation ↗</a></li>
+        <li><a href="https://www.behance.net/" target="_blank" rel="noopener">Behance ↗</a></li>
+        <li><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© 2026 Minji Kim</span>
+    <a href="#top">Top ↑</a>
+  </footer>
+
+  <article id="p2" class="detail" aria-labelledby="p2-t">
+    <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
+    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p2-t">
+    <header class="d-bar">
+      <span class="mono">01 / 06</span>
+      <h2 id="p2-t">Rider</h2>
+      <a class="close" href="#work" aria-label="닫기">Close ✕</a>
+    </header>
+    <div class="d-body">
+      <div class="viewer" data-show="final">
+        <div class="v-bar">
+          <span class="v-info mono">Persp · Blender · ZBrush</span>
+          <div class="switch" role="group" aria-label="Shading">
+            <button type="button" data-pass="final" aria-pressed="true">Render</button>
+            <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
+            <button type="button" data-pass="wire" aria-pressed="false">Wire</button>
+            <button type="button" data-pass="split" aria-pressed="false">Split</button>
+          </div>
+        </div>
+        <div class="v-canvas">
+          <img data-pass="final" src="images/works/p2.jpg" alt="T자 포즈로 선 배달 라이더 3D 캐릭터" loading="lazy">
+          <img data-pass="clay" src="images/works/p2-clay.jpg" alt="" loading="lazy">
+          <img data-pass="wire" src="images/works/p2-wire.jpg" alt="" loading="lazy">
+          <span class="split-handle" aria-hidden="true"></span>
+        </div>
+      </div>
+      <aside class="props">
+        <p class="d-line">게임용 캐릭터, T-pose.</p>
+        <dl>
+          <div><dt>Category</dt><dd>Character</dd></div>
+          <div><dt>Engine</dt><dd>Blender · ZBrush</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Triangles</dt><dd>38,600</dd></div>
+          <div><dt>Textures</dt><dd>4K × 5 UDIM</dd></div>
+          <div><dt>Render</dt><dd>Game-ready</dd></div>
+        </dl>
+        <nav class="d-nav" aria-label="작품 이동">
+          <a href="#p5"><span class="mono">Prev</span>Glaze Study</a>
+          <a href="#p1"><span class="mono">Next</span>Field Recorder</a>
+        </nav>
+      </aside>
+    </div>
+    </div>
+  </article>
+  <article id="p1" class="detail" aria-labelledby="p1-t">
+    <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
+    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p1-t">
+    <header class="d-bar">
+      <span class="mono">02 / 06</span>
+      <h2 id="p1-t">Field Recorder</h2>
+      <a class="close" href="#work" aria-label="닫기">Close ✕</a>
+    </header>
+    <div class="d-body">
+      <div class="viewer" data-show="final">
+        <div class="v-bar">
+          <span class="v-info mono">Persp · Blender · Cycles</span>
+          <div class="switch" role="group" aria-label="Shading">
+            <button type="button" data-pass="final" aria-pressed="true">Render</button>
+            <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
+            <button type="button" data-pass="wire" aria-pressed="false">Wire</button>
+            <button type="button" data-pass="split" aria-pressed="false">Split</button>
+          </div>
+        </div>
+        <div class="v-canvas">
+          <img data-pass="final" src="images/works/p1.jpg" alt="스튜디오 배경 위 올리브그레이 휴대용 녹음기" loading="lazy">
+          <img data-pass="clay" src="images/works/p1-clay.jpg" alt="" loading="lazy">
+          <img data-pass="wire" src="images/works/p1-wire.jpg" alt="" loading="lazy">
+          <span class="split-handle" aria-hidden="true"></span>
+        </div>
+      </div>
+      <aside class="props">
+        <p class="d-line">실측한 녹음기를 1:1로 모델링.</p>
+        <dl>
+          <div><dt>Category</dt><dd>Product</dd></div>
+          <div><dt>Engine</dt><dd>Blender · Cycles</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Triangles</dt><dd>184,200</dd></div>
+          <div><dt>Textures</dt><dd>4K × 3 UDIM</dd></div>
+          <div><dt>Render</dt><dd>21 min / 4K</dd></div>
+        </dl>
+        <nav class="d-nav" aria-label="작품 이동">
+          <a href="#p2"><span class="mono">Prev</span>Rider</a>
+          <a href="#p4"><span class="mono">Next</span>Courier</a>
+        </nav>
+      </aside>
+    </div>
+    </div>
+  </article>
+  <article id="p4" class="detail" aria-labelledby="p4-t">
+    <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
+    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p4-t">
+    <header class="d-bar">
+      <span class="mono">03 / 06</span>
+      <h2 id="p4-t">Courier</h2>
+      <a class="close" href="#work" aria-label="닫기">Close ✕</a>
+    </header>
+    <div class="d-body">
+      <div class="viewer" data-show="final">
+        <div class="v-bar">
+          <span class="v-info mono">Persp · Blender · Cycles</span>
+          <div class="switch" role="group" aria-label="Shading">
+            <button type="button" data-pass="final" aria-pressed="true">Render</button>
+            <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
+            <button type="button" data-pass="wire" aria-pressed="false">Wire</button>
+            <button type="button" data-pass="split" aria-pressed="false">Split</button>
+          </div>
+        </div>
+        <div class="v-canvas">
+          <img data-pass="final" src="images/works/p4.jpg" alt="어두운 스튜디오 배경 위 배달용 전기 스쿠터" loading="lazy">
+          <img data-pass="clay" src="images/works/p4-clay.jpg" alt="" loading="lazy">
+          <img data-pass="wire" src="images/works/p4-wire.jpg" alt="" loading="lazy">
+          <span class="split-handle" aria-hidden="true"></span>
+        </div>
+      </div>
+      <aside class="props">
+        <p class="d-line">골목마다 서 있는 배달 스쿠터.</p>
+        <dl>
+          <div><dt>Category</dt><dd>Hard Surface</dd></div>
+          <div><dt>Engine</dt><dd>Blender · Cycles</dd></div>
+          <div><dt>Year</dt><dd>2025</dd></div>
+          <div><dt>Triangles</dt><dd>412,000</dd></div>
+          <div><dt>Textures</dt><dd>4K × 6 UDIM</dd></div>
+          <div><dt>Render</dt><dd>33 min / 4K</dd></div>
+        </dl>
+        <nav class="d-nav" aria-label="작품 이동">
+          <a href="#p1"><span class="mono">Prev</span>Field Recorder</a>
+          <a href="#p6"><span class="mono">Next</span>Rangefinder</a>
+        </nav>
+      </aside>
+    </div>
+    </div>
+  </article>
+  <article id="p6" class="detail" aria-labelledby="p6-t">
+    <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
+    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p6-t">
+    <header class="d-bar">
+      <span class="mono">04 / 06</span>
+      <h2 id="p6-t">Rangefinder</h2>
+      <a class="close" href="#work" aria-label="닫기">Close ✕</a>
+    </header>
+    <div class="d-body">
+      <div class="viewer" data-show="final">
+        <div class="v-bar">
+          <span class="v-info mono">Persp · Blender · Cycles</span>
+          <div class="switch" role="group" aria-label="Shading">
+            <button type="button" data-pass="final" aria-pressed="true">Render</button>
+            <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
+            <button type="button" data-pass="wire" aria-pressed="false">Wire</button>
+            <button type="button" data-pass="split" aria-pressed="false">Split</button>
+          </div>
+        </div>
+        <div class="v-canvas">
+          <img data-pass="final" src="images/works/p6.jpg" alt="스튜디오 배경 위 크롬 상판의 35mm 필름 카메라" loading="lazy">
+          <img data-pass="clay" src="images/works/p6-clay.jpg" alt="" loading="lazy">
+          <img data-pass="wire" src="images/works/p6-wire.jpg" alt="" loading="lazy">
+          <span class="split-handle" aria-hidden="true"></span>
+        </div>
+      </div>
+      <aside class="props">
+        <p class="d-line">35mm 레인지파인더 카메라.</p>
+        <dl>
+          <div><dt>Category</dt><dd>Hard Surface</dd></div>
+          <div><dt>Engine</dt><dd>Blender · Cycles</dd></div>
+          <div><dt>Year</dt><dd>2025</dd></div>
+          <div><dt>Triangles</dt><dd>226,800</dd></div>
+          <div><dt>Textures</dt><dd>4K × 4 UDIM</dd></div>
+          <div><dt>Render</dt><dd>24 min / 4K</dd></div>
+        </dl>
+        <nav class="d-nav" aria-label="작품 이동">
+          <a href="#p4"><span class="mono">Prev</span>Courier</a>
+          <a href="#p3"><span class="mono">Next</span>Lounge Chair</a>
+        </nav>
+      </aside>
+    </div>
+    </div>
+  </article>
+  <article id="p3" class="detail" aria-labelledby="p3-t">
+    <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
+    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p3-t">
+    <header class="d-bar">
+      <span class="mono">05 / 06</span>
+      <h2 id="p3-t">Lounge Chair</h2>
+      <a class="close" href="#work" aria-label="닫기">Close ✕</a>
+    </header>
+    <div class="d-body">
+      <div class="viewer" data-show="final">
+        <div class="v-bar">
+          <span class="v-info mono">Persp · Blender · Cycles</span>
+          <div class="switch" role="group" aria-label="Shading">
+            <button type="button" data-pass="final" aria-pressed="true">Render</button>
+            <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
+            <button type="button" data-pass="wire" aria-pressed="false">Wire</button>
+            <button type="button" data-pass="split" aria-pressed="false">Split</button>
+          </div>
+        </div>
+        <div class="v-canvas">
+          <img data-pass="final" src="images/works/p3.jpg" alt="오후 햇빛이 드는 방의 이끼색 라운지 체어" loading="lazy">
+          <img data-pass="clay" src="images/works/p3-clay.jpg" alt="" loading="lazy">
+          <img data-pass="wire" src="images/works/p3-wire.jpg" alt="" loading="lazy">
+          <span class="split-handle" aria-hidden="true"></span>
+        </div>
+      </div>
+      <aside class="props">
+        <p class="d-line">원목, 부클레, 리넨 — 세 가지 촉감.</p>
+        <dl>
+          <div><dt>Category</dt><dd>Furniture</dd></div>
+          <div><dt>Engine</dt><dd>Blender · Cycles</dd></div>
+          <div><dt>Year</dt><dd>2025</dd></div>
+          <div><dt>Triangles</dt><dd>96,400 + curves</dd></div>
+          <div><dt>Textures</dt><dd>4K × 4</dd></div>
+          <div><dt>Render</dt><dd>27 min / 4K</dd></div>
+        </dl>
+        <nav class="d-nav" aria-label="작품 이동">
+          <a href="#p6"><span class="mono">Prev</span>Rangefinder</a>
+          <a href="#p5"><span class="mono">Next</span>Glaze Study</a>
+        </nav>
+      </aside>
+    </div>
+    </div>
+  </article>
+  <article id="p5" class="detail" aria-labelledby="p5-t">
+    <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
+    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p5-t">
+    <header class="d-bar">
+      <span class="mono">06 / 06</span>
+      <h2 id="p5-t">Glaze Study</h2>
+      <a class="close" href="#work" aria-label="닫기">Close ✕</a>
+    </header>
+    <div class="d-body">
+      <div class="viewer" data-show="final">
+        <div class="v-bar">
+          <span class="v-info mono">Persp · Blender · Cycles</span>
+          <div class="switch" role="group" aria-label="Shading">
+            <button type="button" data-pass="final" aria-pressed="true">Render</button>
+            <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
+            <button type="button" data-pass="wire" aria-pressed="false">Wire</button>
+          </div>
+        </div>
+        <div class="v-canvas">
+          <img data-pass="final" src="images/works/p5.jpg" alt="호두나무 판 위의 도자기 세 점과 룩뎁 구" loading="lazy">
+          <img data-pass="clay" src="images/works/p5-clay.jpg" alt="" loading="lazy">
+          <img data-pass="wire" src="images/works/p5-wire.jpg" alt="" loading="lazy">
+          <span class="split-handle" aria-hidden="true"></span>
+        </div>
+      </div>
+      <aside class="props">
+        <p class="d-line">유약 셰이더 연구.</p>
+        <dl>
+          <div><dt>Category</dt><dd>Look-dev</dd></div>
+          <div><dt>Engine</dt><dd>Blender · Cycles</dd></div>
+          <div><dt>Year</dt><dd>2025</dd></div>
+          <div><dt>Triangles</dt><dd>58,900</dd></div>
+          <div><dt>Textures</dt><dd>Procedural</dd></div>
+          <div><dt>Render</dt><dd>17 min / 4K</dd></div>
+        </dl>
+        <nav class="d-nav" aria-label="작품 이동">
+          <a href="#p3"><span class="mono">Prev</span>Lounge Chair</a>
+          <a href="#p2"><span class="mono">Next</span>Rider</a>
+        </nav>
+      </aside>
+    </div>
+    </div>
+  </article>
+
+  <script src="script.js"></script>
+</body>
+</html>
