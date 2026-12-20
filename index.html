@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="home">
   <canvas id="atmos" aria-hidden="true"></canvas>
@@ -17,23 +17,23 @@
     <a class="logo" href="index.html">Minji Kim</a>
     <nav aria-label="주 메뉴">
       <a href="#work">Work</a>
-      <a href="#about">About</a>
+      <a href="about.html">About</a>
       <a href="#contact">Contact</a>
     </nav>
     <p class="status mono"><i class="dot" aria-hidden="true"></i>Open to internships 2027</p>
   </header>
   <main id="top">
     <section class="hero">
-      <img class="hero-img" src="images/works/hero.jpg" alt="달빛 아래 안개 낀 계곡에 쓰러진 거대한 석상과 그 위에 세워진 도시" fetchpriority="high">
+      <img class="hero-img" src="assets/site/hero.jpg" alt="달빛 아래 안개 낀 계곡에 쓰러진 거대한 석상과 그 위에 세워진 도시" fetchpriority="high">
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow mono">Environment Designer — Seoul</p>
         <h1 class="hero-name"><span>Minji</span> <span>Kim</span></h1>
       </div>
-      <a class="hero-caption" href="work/colossus-vale.html">
-        <span class="mono">Featured · 01 / 04</span>
-        <strong>Colossus Vale</strong>
-        <span class="mono">Unreal Engine 5 · Lumen · 2026</span>
+      <a class="hero-caption" href="#work" hidden>
+        <span class="mono" data-featured-no></span>
+        <strong data-featured-title></strong>
+        <span class="mono" data-featured-meta></span>
         <span class="hc-link mono">Case study →</span>
       </a>
       <a class="scroll-cue mono" href="#statement">Scroll</a>
@@ -48,90 +48,11 @@
     <section id="work" class="work">
       <div class="sec-head reveal">
         <h2>Selected Work</h2>
-        <span class="mono">04 environments</span>
+        <span class="mono" data-count></span>
       </div>
-      <ol class="projects">
-      <li class="project reveal">
-        <a class="p-media" href="work/colossus-vale.html" aria-label="Colossus Vale 케이스 스터디">
-          <img src="images/works/w1.jpg" alt="달빛 아래 안개 낀 계곡에 쓰러진 거대한 석상과 그 위에 세워진 도시">
-          <img class="p-wire" src="images/works/w1-wire.jpg" alt="" loading="lazy">
-          <span class="p-lens mono" aria-hidden="true">Wireframe</span>
-        </a>
-        <div class="p-meta">
-          <span class="p-no mono">01</span>
-          <div class="p-head">
-            <h3><a href="work/colossus-vale.html">Colossus Vale</a></h3>
-            <p>신이 쓰러진 자리에 사람들이 도시를 세웠다. 수백 년이 지난 지금도, 거신의 눈에서는 물이 흐른다.</p>
-          </div>
-          <dl class="p-facts">
-            <div><dt>Type</dt><dd>Open World Vista</dd></div>
-            <div><dt>Scale</dt><dd>6.4 km²</dd></div>
-            <div><dt>Year</dt><dd>2026</dd></div>
-          </dl>
-          <a class="p-link mono" href="work/colossus-vale.html">Case study →</a>
-        </div>
-      </li>
-      <li class="project reveal">
-        <a class="p-media" href="work/the-drowned-bell.html" aria-label="The Drowned Bell 케이스 스터디">
-          <img src="images/works/w2.jpg" alt="흐린 저녁 거친 바다 위로 솟은 거대한 고딕 종탑 요새" loading="lazy">
-          <img class="p-wire" src="images/works/w2-wire.jpg" alt="" loading="lazy">
-          <span class="p-lens mono" aria-hidden="true">Wireframe</span>
-        </a>
-        <div class="p-meta">
-          <span class="p-no mono">02</span>
-          <div class="p-head">
-            <h3><a href="work/the-drowned-bell.html">The Drowned Bell</a></h3>
-            <p>바다가 도시를 삼킨 뒤에도 종은 매일 저녁 울린다. 들을 사람이 남아 있지 않아도.</p>
-          </div>
-          <dl class="p-facts">
-            <div><dt>Type</dt><dd>Landmark</dd></div>
-            <div><dt>Scale</dt><dd>Tower 1,140 m</dd></div>
-            <div><dt>Year</dt><dd>2026</dd></div>
-          </dl>
-          <a class="p-link mono" href="work/the-drowned-bell.html">Case study →</a>
-        </div>
-      </li>
-      <li class="project reveal">
-        <a class="p-media" href="work/frost-archive.html" aria-label="Frost Archive 케이스 스터디">
-          <img src="images/works/w3.jpg" alt="눈 내리는 밤 빙하 협곡 벽면에 새겨진 거대한 도서관과 줄다리" loading="lazy">
-          <img class="p-wire" src="images/works/w3-wire.jpg" alt="" loading="lazy">
-          <span class="p-lens mono" aria-hidden="true">Wireframe</span>
-        </a>
-        <div class="p-meta">
-          <span class="p-no mono">03</span>
-          <div class="p-head">
-            <h3><a href="work/frost-archive.html">Frost Archive</a></h3>
-            <p>빙하가 녹지 않는 한 기록은 사라지지 않는다. 서기관들은 그렇게 믿었다.</p>
-          </div>
-          <dl class="p-facts">
-            <div><dt>Type</dt><dd>Vista · Interior</dd></div>
-            <div><dt>Scale</dt><dd>Canyon 3.2 km</dd></div>
-            <div><dt>Year</dt><dd>2025</dd></div>
-          </dl>
-          <a class="p-link mono" href="work/frost-archive.html">Case study →</a>
-        </div>
-      </li>
-      <li class="project reveal">
-        <a class="p-media" href="work/cinder-causeway.html" aria-label="Cinder Causeway 케이스 스터디">
-          <img src="images/works/w4.jpg" alt="먼지 낀 해질녘 사막 협곡을 가로질러 무너진 거대 돔으로 이어지는 수로교" loading="lazy">
-          <img class="p-wire" src="images/works/w4-wire.jpg" alt="" loading="lazy">
-          <span class="p-lens mono" aria-hidden="true">Wireframe</span>
-        </a>
-        <div class="p-meta">
-          <span class="p-no mono">04</span>
-          <div class="p-head">
-            <h3><a href="work/cinder-causeway.html">Cinder Causeway</a></h3>
-            <p>물이 끊긴 지 천 년, 수로교는 이제 상단이 걷는 길이 되었다.</p>
-          </div>
-          <dl class="p-facts">
-            <div><dt>Type</dt><dd>Level Art</dd></div>
-            <div><dt>Scale</dt><dd>Bridge 9.6 km</dd></div>
-            <div><dt>Year</dt><dd>2025</dd></div>
-          </dl>
-          <a class="p-link mono" href="work/cinder-causeway.html">Case study →</a>
-        </div>
-      </li>
-      </ol>
+      <div class="filters mono reveal" role="group" aria-label="카테고리 필터" hidden></div>
+      <ol class="projects" data-projects></ol>
+      <p class="load-error" role="status" hidden>작품 목록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>
     </section>
 
     <section id="about" class="about">
@@ -181,6 +102,6 @@
     <a href="#top">Top ↑</a>
   </footer>
   <dialog class="lightbox" aria-label="이미지 크게 보기"><img alt=""><button type="button" class="lb-close mono" aria-label="닫기">Close ✕</button></dialog>
-  <script src="script.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

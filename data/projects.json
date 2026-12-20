@@ -1,0 +1,327 @@
+[
+  {
+    "id": "colossus-vale",
+    "title": "Colossus Vale",
+    "subtitle": "신이 쓰러진 자리에 사람들이 도시를 세웠다. 수백 년이 지난 지금도, 거신의 눈에서는 물이 흐른다.",
+    "category": "Open World Vista",
+    "year": 2026,
+    "description": "쓰러진 거신의 몸 위에 수백 년에 걸쳐 쌓인 도시를 하나의 오픈월드 비스타로 설계했습니다. 플레이어가 절벽 순례길 끝에서 처음 계곡을 내려다보는 순간을 목표 장면으로 정하고, 그 한 컷에서 세계의 역사와 규모가 동시에 읽히도록 만들었습니다.",
+    "concept": "거신의 실루엣이 먼저 읽히고, 그다음 도시, 마지막으로 폭포와 순례자가 보이도록 명도 단계를 세 겹으로 나눴습니다.",
+    "process": [
+      {
+        "title": "Composition",
+        "text": "거신의 얼굴과 폭포를 화면 오른쪽 3분의 1에 두고, 전경 순례자의 작은 실루엣으로 규모를 읽히게 했습니다."
+      },
+      {
+        "title": "Lighting",
+        "text": "달빛 하나를 키 라이트로 쓰고, 도시 창문의 따뜻한 점광은 시선이 머물 곳에만 남겨 개수를 제한했습니다."
+      },
+      {
+        "title": "Production",
+        "text": "Houdini로 거신의 등 곡면을 따라 건물을 절차적으로 배치하고, 42종 모듈 키트로 도시 전체를 구성했습니다."
+      }
+    ],
+    "tools": [
+      "Houdini",
+      "Gaea",
+      "Blender",
+      "Substance 3D Designer"
+    ],
+    "role": "Solo — layout, modeling, lighting",
+    "duration": "9 weeks",
+    "engine": "Unreal Engine 5",
+    "facts": [
+      {
+        "label": "Scale",
+        "value": "6.4 km²"
+      },
+      {
+        "label": "Triangles",
+        "value": "1.2B · Nanite"
+      },
+      {
+        "label": "Render",
+        "value": "Lumen · real-time"
+      }
+    ],
+    "cover": {
+      "src": "assets/projects/colossus-vale/cover.jpg",
+      "alt": "달빛 아래 안개 낀 계곡에 쓰러진 거대한 석상과 그 위에 세워진 도시"
+    },
+    "thumb": "assets/projects/colossus-vale/thumb.jpg",
+    "images": [
+      {
+        "src": "assets/projects/colossus-vale/detail-1.jpg",
+        "caption": "클레이 렌더"
+      },
+      {
+        "src": "assets/projects/colossus-vale/detail-2.jpg",
+        "caption": "Wireframe — Nanite meshes · modular kit"
+      },
+      {
+        "src": "assets/projects/colossus-vale/detail-3.jpg",
+        "caption": "물이 흘러내리는 거신의 얼굴. 균열과 이끼는 Substance Designer 타일 머티리얼 3종을 블렌딩."
+      },
+      {
+        "src": "assets/projects/colossus-vale/detail-4.jpg",
+        "caption": "거신의 어깨 위 거리. 계단과 아치는 같은 모듈 키트에서 조합."
+      },
+      {
+        "src": "assets/projects/colossus-vale/detail-5.jpg",
+        "caption": "순례길의 작은 사당. 촛불 하나로 전경과 원경의 색 온도를 대비."
+      }
+    ],
+    "link": "",
+    "layout": "C",
+    "mediaType": "image",
+    "vimeoUrl": "",
+    "videoRatio": "16:9",
+    "videoDescription": "",
+    "visibility": "public",
+    "createdAt": "2026-12-21T00:00:00+09:00",
+    "updatedAt": "2026-12-21T00:00:00+09:00"
+  },
+  {
+    "id": "the-drowned-bell",
+    "title": "The Drowned Bell",
+    "subtitle": "바다가 도시를 삼킨 뒤에도 종은 매일 저녁 울린다. 들을 사람이 남아 있지 않아도.",
+    "category": "Landmark",
+    "year": 2026,
+    "description": "레벨의 최종 목적지로 쓰일 랜드마크입니다. 어디서든 보이는 실루엣이 필요했기 때문에 종탑의 수직선을 최대한 단순하게 유지하고, 디테일은 사람 눈높이 아래로 몰았습니다.",
+    "concept": "폭풍 장면이 과장되지 않도록 하늘은 청회색과 따뜻한 회색 두 톤만 섞고, 빛은 구름 틈 한 곳에서만 새어 나오게 했습니다.",
+    "process": [
+      {
+        "title": "Silhouette",
+        "text": "먼 거리에서도 종루가 읽히도록 탑의 외곽선을 세 단계 계단형으로 단순화했습니다."
+      },
+      {
+        "title": "Sky & Water",
+        "text": "채도를 올리지 않고 두 하늘 톤의 명도 차이만으로 깊이를 냈습니다. 바다는 FFT 파도에 스플라인 거품을 얹었습니다."
+      },
+      {
+        "title": "Production",
+        "text": "60종 고딕 모듈과 데칼로 파사드를 조립하고, 침수 높이에 따라 젖은 머티리얼을 마스크로 전환했습니다."
+      }
+    ],
+    "tools": [
+      "Blender",
+      "Substance 3D Painter",
+      "Houdini"
+    ],
+    "role": "Solo — landmark design, modeling, lighting",
+    "duration": "7 weeks",
+    "engine": "Unreal Engine 5",
+    "facts": [
+      {
+        "label": "Scale",
+        "value": "Tower 1,140 m"
+      },
+      {
+        "label": "Triangles",
+        "value": "820M · Nanite"
+      },
+      {
+        "label": "Render",
+        "value": "Lumen · real-time"
+      }
+    ],
+    "cover": {
+      "src": "assets/projects/the-drowned-bell/cover.jpg",
+      "alt": "흐린 저녁 거친 바다 위로 솟은 거대한 고딕 종탑 요새"
+    },
+    "thumb": "assets/projects/the-drowned-bell/thumb.jpg",
+    "images": [
+      {
+        "src": "assets/projects/the-drowned-bell/detail-1.jpg",
+        "caption": "클레이 렌더"
+      },
+      {
+        "src": "assets/projects/the-drowned-bell/detail-2.jpg",
+        "caption": "Wireframe — Nanite meshes · modular kit"
+      },
+      {
+        "src": "assets/projects/the-drowned-bell/detail-3.jpg",
+        "caption": "종루 안쪽. 녹청은 채도를 낮춘 레이어 두 장으로만 표현."
+      },
+      {
+        "src": "assets/projects/the-drowned-bell/detail-4.jpg",
+        "caption": "물에 잠긴 회랑. 장미창을 지나는 확산광 하나로 공간을 정리."
+      },
+      {
+        "src": "assets/projects/the-drowned-bell/detail-5.jpg",
+        "caption": "탑을 붙든 닻사슬. 파도 충돌부에만 거품 디테일을 집중."
+      }
+    ],
+    "link": "",
+    "layout": "C",
+    "mediaType": "image",
+    "vimeoUrl": "",
+    "videoRatio": "16:9",
+    "videoDescription": "",
+    "visibility": "public",
+    "createdAt": "2026-12-21T00:00:00+09:00",
+    "updatedAt": "2026-12-21T00:00:00+09:00"
+  },
+  {
+    "id": "frost-archive",
+    "title": "Frost Archive",
+    "subtitle": "빙하가 녹지 않는 한 기록은 사라지지 않는다. 서기관들은 그렇게 믿었다.",
+    "category": "Vista · Interior",
+    "year": 2025,
+    "description": "외부 비스타와 내부 서가가 하나로 이어지는 환경입니다. 협곡을 건너는 동안 도서관의 규모를 보여주고, 입구를 지나면 사람 크기의 공간으로 급격히 줄어드는 대비를 설계했습니다.",
+    "concept": "얼음이 유리처럼 반짝이면 장면이 가벼워지기 때문에, 탁하고 오래된 빙하 얼음으로 머티리얼 방향을 잡았습니다.",
+    "process": [
+      {
+        "title": "Material",
+        "text": "얼음은 스페큘러를 낮춘 레이어드 머티리얼로 만들고, 서브서피스는 가장자리에만 제한해 반짝임을 없앴습니다."
+      },
+      {
+        "title": "Lighting",
+        "text": "등불 수를 줄여 따뜻한 빛을 길과 입구에만 두고, 나머지는 차가운 환경광으로 남겼습니다."
+      },
+      {
+        "title": "Scale shift",
+        "text": "협곡의 1km 스케일에서 서가 회랑의 3m 스케일로 넘어가는 지점을 입구 석상 두 개로 표시했습니다."
+      }
+    ],
+    "tools": [
+      "Gaea",
+      "Blender",
+      "Substance 3D Designer"
+    ],
+    "role": "Solo — layout, materials, lighting",
+    "duration": "8 weeks",
+    "engine": "Unreal Engine 5",
+    "facts": [
+      {
+        "label": "Scale",
+        "value": "Canyon 3.2 km"
+      },
+      {
+        "label": "Triangles",
+        "value": "640M · Nanite"
+      },
+      {
+        "label": "Render",
+        "value": "Lumen · real-time"
+      }
+    ],
+    "cover": {
+      "src": "assets/projects/frost-archive/cover.jpg",
+      "alt": "눈 내리는 밤 빙하 협곡 벽면에 새겨진 거대한 도서관과 줄다리"
+    },
+    "thumb": "assets/projects/frost-archive/thumb.jpg",
+    "images": [
+      {
+        "src": "assets/projects/frost-archive/detail-1.jpg",
+        "caption": "클레이 렌더"
+      },
+      {
+        "src": "assets/projects/frost-archive/detail-2.jpg",
+        "caption": "Wireframe — Nanite meshes · modular kit"
+      },
+      {
+        "src": "assets/projects/frost-archive/detail-3.jpg",
+        "caption": "얼음벽 안의 서가 회랑. 성에는 디테일 노멀 하나로만 표현."
+      },
+      {
+        "src": "assets/projects/frost-archive/detail-4.jpg",
+        "caption": "입구를 지키는 서기관 석상. 눈이 쌓인 면만 밝게 읽히도록 조정."
+      },
+      {
+        "src": "assets/projects/frost-archive/detail-5.jpg",
+        "caption": "협곡을 건너는 줄다리. 흔들리는 등불 하나가 이 컷의 유일한 광원."
+      }
+    ],
+    "link": "",
+    "layout": "C",
+    "mediaType": "image",
+    "vimeoUrl": "",
+    "videoRatio": "16:9",
+    "videoDescription": "",
+    "visibility": "public",
+    "createdAt": "2026-12-21T00:00:00+09:00",
+    "updatedAt": "2026-12-21T00:00:00+09:00"
+  },
+  {
+    "id": "cinder-causeway",
+    "title": "Cinder Causeway",
+    "subtitle": "물이 끊긴 지 천 년, 수로교는 이제 상단이 걷는 길이 되었다.",
+    "category": "Level Art",
+    "year": 2025,
+    "description": "끝없이 이어지는 수로교를 따라 걷는 선형 레벨입니다. 반복되는 아치가 지루해지지 않도록 교각마다 풍화 정도와 부조를 다르게 두고, 원경의 무너진 돔을 계속 목표 지점으로 보이게 했습니다.",
+    "concept": "해질녘 빛이 주황으로 치우치지 않도록 먼지 안개로 태양을 가려 황토색의 부드러운 빛을 만들었습니다.",
+    "process": [
+      {
+        "title": "Terrain",
+        "text": "Gaea 침식 시뮬레이션으로 협곡 층리를 만들고, 수로교가 지나는 선을 따라 지형을 깎았습니다."
+      },
+      {
+        "title": "Atmosphere",
+        "text": "볼류메트릭 포그 두 겹으로 먼지 폭풍과 원경 헤이즈를 나눠, 거리감을 색이 아닌 명도로 만들었습니다."
+      },
+      {
+        "title": "Production",
+        "text": "부조는 트림 시트 4장과 하이폴리 베이크 6종으로 반복 없이 9.6km를 채웠습니다."
+      }
+    ],
+    "tools": [
+      "Houdini",
+      "Gaea",
+      "Substance 3D Designer"
+    ],
+    "role": "Solo — level art, terrain, lighting",
+    "duration": "6 weeks",
+    "engine": "Unreal Engine 5",
+    "facts": [
+      {
+        "label": "Scale",
+        "value": "Bridge 9.6 km"
+      },
+      {
+        "label": "Triangles",
+        "value": "910M · Nanite"
+      },
+      {
+        "label": "Render",
+        "value": "Lumen · real-time"
+      }
+    ],
+    "cover": {
+      "src": "assets/projects/cinder-causeway/cover.jpg",
+      "alt": "먼지 낀 해질녘 사막 협곡을 가로질러 무너진 거대 돔으로 이어지는 수로교"
+    },
+    "thumb": "assets/projects/cinder-causeway/thumb.jpg",
+    "images": [
+      {
+        "src": "assets/projects/cinder-causeway/detail-1.jpg",
+        "caption": "클레이 렌더"
+      },
+      {
+        "src": "assets/projects/cinder-causeway/detail-2.jpg",
+        "caption": "Wireframe — Nanite meshes · modular kit"
+      },
+      {
+        "src": "assets/projects/cinder-causeway/detail-3.jpg",
+        "caption": "교각 아래를 지나는 상단. 사람 키로 교각의 높이를 비교."
+      },
+      {
+        "src": "assets/projects/cinder-causeway/detail-4.jpg",
+        "caption": "모래가 들어찬 돔 내부. 부서진 모자이크는 데칼로 배치."
+      },
+      {
+        "src": "assets/projects/cinder-causeway/detail-5.jpg",
+        "caption": "교각 부조 클로즈업. 바람 방향에 맞춰 풍화 마스크를 그렸습니다."
+      }
+    ],
+    "link": "",
+    "layout": "C",
+    "mediaType": "image",
+    "vimeoUrl": "",
+    "videoRatio": "16:9",
+    "videoDescription": "",
+    "visibility": "public",
+    "createdAt": "2026-12-21T00:00:00+09:00",
+    "updatedAt": "2026-12-21T00:00:00+09:00"
+  }
+]
