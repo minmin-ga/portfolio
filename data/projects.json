@@ -1,35 +1,5 @@
 [
   {
-    "id": "test-work",
-    "title": "Test Work",
-    "subtitle": "",
-    "category": "Test",
-    "year": 2026,
-    "description": "자동 발행 테스트",
-    "concept": "",
-    "process": [],
-    "tools": [],
-    "role": "",
-    "duration": "",
-    "engine": "",
-    "facts": [],
-    "cover": {
-      "src": "assets/projects/test-work/cover.jpg",
-      "alt": "Test Work"
-    },
-    "thumb": "assets/projects/test-work/thumb.jpg",
-    "images": [],
-    "link": "",
-    "layout": "C",
-    "mediaType": "image",
-    "vimeoUrl": "",
-    "videoRatio": "16:9",
-    "videoDescription": "",
-    "visibility": "public",
-    "createdAt": "2026-12-21T08:17:29+09:00",
-    "updatedAt": "2026-12-21T08:17:29+09:00"
-  },
-  {
     "id": "colossus-vale",
     "title": "Colossus Vale",
     "subtitle": "신이 쓰러진 자리에 사람들이 도시를 세웠다. 수백 년이 지난 지금도, 거신의 눈에서는 물이 흐른다.",
