@@ -1,171 +1,60 @@
-const clock = document.getElementById('clock');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const clocks = document.querySelectorAll('.clock');
 const tick = () => {
-  clock.textContent = new Date().toLocaleTimeString('ko-KR', {
-    timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false
-  });
+  const t = new Date().toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
+  clocks.forEach((c) => { c.textContent = t; });
 };
 tick();
 setInterval(tick, 30000);
 
-document.querySelectorAll('.detail').forEach((d) => {
-  const viewer = d.querySelector('.viewer');
-  d.addEventListener('click', (e) => {
-    const btn = e.target.closest('button[data-pass]');
-    if (!btn) return;
-    viewer.dataset.show = btn.dataset.pass;
-    d.querySelectorAll('button[data-pass]').forEach((b) => b.setAttribute('aria-pressed', b === btn));
-  });
-});
-
-const track = document.querySelector('.track');
-const bar = document.querySelector('.progress');
-const step = () => track.querySelector('li').offsetWidth + 18;
-
-document.querySelector('.arrows .prev').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-document.querySelector('.arrows .next').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
-
-const updateBar = () => {
-  const max = track.scrollWidth - track.clientWidth;
-  const seen = track.clientWidth / track.scrollWidth;
-  const p = max > 0 ? seen + (1 - seen) * (track.scrollLeft / max) : 1;
-  bar.style.setProperty('--p', (p * 100).toFixed(1) + '%');
-};
-track.addEventListener('scroll', updateBar, { passive: true });
-window.addEventListener('resize', updateBar);
-updateBar();
-
-track.addEventListener('wheel', (e) => {
-  if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-  const max = track.scrollWidth - track.clientWidth;
-  if ((track.scrollLeft <= 0 && e.deltaY < 0) || (track.scrollLeft >= max - 1 && e.deltaY > 0)) return;
-  e.preventDefault();
-  track.scrollBy({ left: e.deltaY });
-}, { passive: false });
-
-let down = null;
-track.addEventListener('pointerdown', (e) => {
-  if (e.pointerType !== 'mouse') return;
-  down = { x: e.clientX, left: track.scrollLeft, moved: false };
-});
-window.addEventListener('pointermove', (e) => {
-  if (!down) return;
-  const dx = e.clientX - down.x;
-  if (Math.abs(dx) > 5) { down.moved = true; track.classList.add('dragging'); }
-  if (down.moved) track.scrollLeft = down.left - dx;
-});
-window.addEventListener('pointerup', () => {
-  if (!down) return;
-  down = null;
-  requestAnimationFrame(() => track.classList.remove('dragging'));
-});
-track.addEventListener('dragstart', (e) => e.preventDefault());
-
-document.addEventListener('keydown', (e) => {
-  const open = document.querySelector('.detail:target');
-  if (!open) return;
-  if (e.key === 'Escape') location.hash = 'work';
-  if (e.key === 'ArrowLeft') open.querySelector('.d-nav a:first-child').click();
-  if (e.key === 'ArrowRight') open.querySelector('.d-nav a:last-child').click();
-});
-window.addEventListener('hashchange', () => {
-  const open = document.querySelector('.detail:target');
-  if (!open) return;
-  const panel = open.querySelector('.d-panel');
-  panel.scrollTop = 0;
-  panel.style.translate = '';
-  open.querySelector('.switch button[data-pass="final"]').click();
-});
-
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-document.querySelectorAll('.viewer').forEach((v) => {
-  let dragging = false;
-  const cv = v.querySelector('.v-canvas');
-  const move = (e) => {
-    const r = cv.getBoundingClientRect();
-    const x = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1);
-    v.style.setProperty('--x', (x * 100).toFixed(2) + '%');
-  };
-  const stop = () => { dragging = false; v.classList.remove('splitting'); };
-  cv.addEventListener('pointerdown', (e) => {
-    if (v.dataset.show !== 'split' || e.button !== 0) return;
-    e.preventDefault();
-    dragging = true; v.classList.add('splitting');
-    cv.setPointerCapture(e.pointerId); move(e);
-  });
-  cv.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    if (e.pointerType === 'mouse' && e.buttons === 0) return stop();
-    move(e);
-  });
-  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => cv.addEventListener(t, stop));
-});
-
-if (!reduce && matchMedia('(hover: hover)').matches) {
-  document.querySelectorAll('.card').forEach((c) => {
-    c.addEventListener('pointermove', (e) => {
-      if (track.classList.contains('dragging')) return;
-      const r = c.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-      c.classList.add('tilting');
-      c.style.setProperty('--rx', (x * 8).toFixed(2) + 'deg');
-      c.style.setProperty('--ry', (-y * 6).toFixed(2) + 'deg');
-    });
-    c.addEventListener('pointerleave', () => {
-      c.classList.remove('tilting');
-      c.style.setProperty('--rx', '0deg');
-      c.style.setProperty('--ry', '0deg');
-    });
-  });
-}
+// Header turns solid once the full-bleed hero has scrolled away.
+const bar = document.querySelector('.bar');
+const hero = document.querySelector('.hero, .cs-hero');
+const solid = () => bar.classList.toggle('solid', !hero || scrollY > hero.offsetHeight - 80);
+addEventListener('scroll', solid, { passive: true });
+solid();
 
 const io = new IntersectionObserver((entries) => {
   entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.work-head, .track li, .about > *, .contact > *').forEach((el, i) => {
-  el.classList.add('reveal');
-  if (el.matches('.track li')) el.style.transitionDelay = (i % 6) * 70 + 'ms';
-  io.observe(el);
+}, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+// Wireframe lens follows the cursor over each project image.
+document.querySelectorAll('.p-media').forEach((m) => {
+  m.addEventListener('pointermove', (e) => {
+    const r = m.getBoundingClientRect();
+    m.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    m.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
 });
 
-document.querySelectorAll('.detail').forEach((d) => {
-  const panel = d.querySelector('.d-panel');
-  const bar = d.querySelector('.d-bar');
-  let start = null;
-  bar.addEventListener('pointerdown', (e) => {
-    if (e.target.closest('a, button')) return;
-    e.preventDefault();
-    const t = (panel.style.translate || '0px 0px').split(' ').map(parseFloat);
-    start = { x: e.clientX, y: e.clientY, tx: t[0] || 0, ty: t[1] || 0, rect: panel.getBoundingClientRect() };
-    bar.setPointerCapture(e.pointerId);
-    panel.classList.add('moving');
-  });
-  bar.addEventListener('pointermove', (e) => {
-    if (!start) return;
-    const dx = e.clientX - start.x, dy = e.clientY - start.y;
-    if (innerWidth < 600) {
-      panel.style.translate = `0px ${Math.max(0, dy)}px`;
-      return;
-    }
-    const r = start.rect, m = 12;
-    const nx = Math.min(Math.max(dx, m - r.left), innerWidth - m - r.right);
-    const ny = Math.min(Math.max(dy, m - r.top), innerHeight - m - 48 - r.top);
-    panel.style.translate = `${start.tx + nx}px ${start.ty + ny}px`;
-  });
-  const end = (e) => {
-    if (!start) return;
-    const dy = e.clientY - start.y;
-    start = null;
-    panel.classList.remove('moving');
-    if (innerWidth < 600) {
-      if (dy > 110) location.hash = 'work';
-      else panel.style.translate = '';
-    }
-  };
-  bar.addEventListener('pointerup', end);
-  bar.addEventListener('pointercancel', end);
-  bar.addEventListener('dblclick', () => { panel.style.translate = ''; });
+// Clay / final comparison.
+document.querySelectorAll('.compare').forEach((c) => {
+  const input = c.querySelector('input');
+  input.addEventListener('input', () => c.style.setProperty('--x', input.value + '%'));
 });
+
+// Arrow keys move between case studies (not while a slider or field has focus, or the lightbox is open).
+const prevLink = document.querySelector('.rail [rel="prev"]');
+const nextLink = document.querySelector('.rail [rel="next"]');
+if (prevLink && nextLink) {
+  addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select') || document.querySelector('dialog[open]')) return;
+    if (e.key === 'ArrowLeft') prevLink.click();
+    if (e.key === 'ArrowRight') nextLink.click();
+  });
+}
+
+// Lightbox for breakdown and detail shots.
+const lb = document.querySelector('.lightbox');
+if (lb) {
+  const big = lb.querySelector('img');
+  document.querySelectorAll('img[data-zoom]').forEach((im) => {
+    im.addEventListener('click', () => { big.src = im.currentSrc || im.src; big.alt = im.alt; lb.showModal(); });
+  });
+  lb.addEventListener('click', () => lb.close());
+}
 
 (() => {
   // Background: drifting fog layers that settle into topographic contour lines, in monochrome.
@@ -199,8 +88,8 @@ document.querySelectorAll('.detail').forEach((d) => {
     vec2 r = vec2(fbm(p + 3.6 * q + vec2(1.7, 9.2) + s * 1.4), fbm(p + 3.6 * q + vec2(8.3, 2.8)));
     float v = fbm(p + 3.2 * r);
 
-    // one moonlit pool, upper right behind the key art; everything else falls off into night
-    vec2 m = vec2(.74, .86 + scroll * .35);
+    // one moonlit pool on the right of the viewport; everything else falls off into night
+    vec2 m = vec2(.8, .72);
     vec2 d = (uv - m) * vec2(res.x / res.y, 1.);
     float moon = exp(-dot(d, d) * 2.6);
     moon *= .92 + .08 * sin(t * .25);         // slow breathing
@@ -208,7 +97,7 @@ document.querySelectorAll('.detail').forEach((d) => {
 
     float fog = smoothstep(.3, .9, v);
     vec3 night = vec3(.030, .033, .040);
-    vec3 lit = vec3(.25, .27, .30);
+    vec3 lit = vec3(.16, .17, .19);
     vec3 col = night + (lit - night) * fog * (moon * .85 + rim * .35);
     col += night * fog * .35;                 // barely-there fog in the dark
 
@@ -216,7 +105,7 @@ document.querySelectorAll('.detail').forEach((d) => {
     float lv = v * 16.;
     float w = fwidth(lv);
     float line = 1. - smoothstep(0., w * 1.4, abs(fract(lv) - .5) - (.5 - w));
-    col += line * vec3(.10, .11, .12) * smoothstep(.05, .7, moon) * (.4 + .6 * smoothstep(.35, .75, r.x));
+    col += line * vec3(.05, .055, .06) * smoothstep(.05, .7, moon) * (.4 + .6 * smoothstep(.35, .75, r.x));
 
     col *= mix(.65, 1., smoothstep(1.3, .3, length(uv - vec2(.6, .6))));
     o = vec4(col, 1.);

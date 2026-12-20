@@ -125,7 +125,7 @@ def footer(base):
 
 def make_thumbs():
     from PIL import Image
-    src = os.path.join(ROOT, '..', 'images', 'works')
+    src = os.path.join(ROOT, 'images', 'works')
     out = os.path.join(src, 'thumbs')
     os.makedirs(out, exist_ok=True)
     for w in WORKS:
@@ -140,7 +140,7 @@ def rail(i):
     for j, w in enumerate(WORKS):
         cur = ' aria-current="page"' if j == i else ''
         items.append(f'''      <li><a class="rail-item" href="{w['slug']}.html"{cur} data-title="{E(w['title'])}">
-        <img src="../../images/works/thumbs/{w['key']}.jpg" alt="">
+        <img src="../images/works/thumbs/{w['key']}.jpg" alt="">
         <span class="rail-no mono">{j + 1:02d}</span><span class="rail-title">{E(w['title'])}</span>
       </a></li>''')
     return f'''  <nav class="rail" aria-label="작업 이동">
@@ -154,7 +154,7 @@ def rail(i):
 
 
 def img(base, name):
-    return f'{base}../images/works/{name}.jpg'
+    return f'{base}images/works/{name}.jpg'
 
 
 def build_index():
