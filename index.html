@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Minji Kim — 3D Artist</title>
-  <meta name="description" content="3D artist based in Seoul. Character and hard-surface modeling.">
+  <title>Minji Kim — Environment Designer</title>
+  <meta name="description" content="Environment designer based in Seoul. Large-scale worlds, landscapes and landmarks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <canvas id="atmos" aria-hidden="true"></canvas>
   <header class="topbar">
     <a class="logo" href="#top">MINJI KIM</a>
     <nav aria-label="주 메뉴">
@@ -32,32 +33,32 @@
             <span class="w"><span>K</span><span>I</span><span>M</span></span>
           </h1>
           <div class="hero-info">
-            <p class="hero-role">3D Artist<br><span>Character &amp; Hard Surface</span></p>
+            <p class="hero-role">Environment Designer<br><span>Worlds &amp; Landscapes</span></p>
             <dl class="hero-meta">
               <div><dt>Based</dt><dd>Seoul, KR</dd></div>
-              <div><dt>Tools</dt><dd>Blender · ZBrush · Substance</dd></div>
+              <div><dt>Tools</dt><dd>Unreal Engine 5 · Houdini · Gaea</dd></div>
               <div><dt>Status</dt><dd><i class="dot" aria-hidden="true"></i>Open to internships 2027</dd></div>
             </dl>
           </div>
         </div>
-        <div class="viewer terrain">
-          <div class="v-bar">
-            <span class="v-info mono">Terrain_01 · Wireframe</span>
-            <span class="v-status mono">Perspective</span>
-          </div>
-          <div class="v-canvas"><canvas id="terrain" aria-hidden="true"></canvas></div>
-        </div>
+        <a class="viewer showcase" href="#p1">
+          <span class="v-bar">
+            <span class="v-info mono">Colossus Vale · Final render</span>
+            <span class="v-status mono">UE5 · Lumen</span>
+          </span>
+          <span class="v-canvas"><img src="images/works/hero.jpg" alt="안개 낀 계곡에 쓰러진 거대한 석상 위에 세워진 도시, 눈에서 쏟아지는 폭포와 황금빛 노을" fetchpriority="high"></span>
+        </a>
       </div>
       <div class="marquee mono" aria-hidden="true">
         <div class="marquee-track">
-          <span>Modeling</span><span>Sculpting</span><span>Retopology</span><span>Texturing</span><span>Look-dev</span><span>Rendering</span>
+          <span>World-building</span><span>Terrain</span><span>Kitbashing</span><span>Set dressing</span><span>Lighting</span><span>Atmosphere</span>
         </div>
       </div>
     </section>
 
     <section id="work" class="work">
       <div class="work-head">
-        <h2>Work <sup class="mono">06</sup></h2>
+        <h2>Work <sup class="mono">04</sup></h2>
         <div class="progress" aria-hidden="true"><span></span></div>
         <div class="arrows">
           <button type="button" class="prev" aria-label="이전 작품">←</button>
@@ -66,80 +67,54 @@
       </div>
       <ol class="track" aria-label="작품 목록">
       <li>
-        <a class="card" href="#p2">
+        <a class="card" href="#p1">
           <span class="thumb">
-            <img src="images/works/p2.jpg" alt="T자 포즈로 선 배달 라이더 3D 캐릭터">
-            <img class="hover" src="images/works/p2-wire.jpg" alt="" loading="lazy">
+            <img src="images/works/w1.jpg" alt="안개 낀 계곡에 쓰러진 거대한 석상 위에 세워진 도시, 황금빛 노을">
+            <img class="hover" src="images/works/w1-wire.jpg" alt="" loading="lazy">
           </span>
           <span class="meta">
             <span class="no">01</span>
-            <span class="title">Rider</span>
-            <span class="tag">Character</span>
+            <span class="title">Colossus Vale</span>
+            <span class="tag">Open World</span>
           </span>
         </a>
       </li>
       <li>
-        <a class="card" href="#p1">
+        <a class="card" href="#p2">
           <span class="thumb">
-            <img src="images/works/p1.jpg" alt="스튜디오 배경 위 올리브그레이 휴대용 녹음기">
-            <img class="hover" src="images/works/p1-wire.jpg" alt="" loading="lazy">
+            <img src="images/works/w2.jpg" alt="폭풍 치는 범람한 바다 위로 솟은 거대한 고딕 종탑 요새">
+            <img class="hover" src="images/works/w2-wire.jpg" alt="" loading="lazy">
           </span>
           <span class="meta">
             <span class="no">02</span>
-            <span class="title">Field Recorder</span>
-            <span class="tag">Product</span>
-          </span>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="#p4">
-          <span class="thumb">
-            <img src="images/works/p4.jpg" alt="어두운 스튜디오 배경 위 배달용 전기 스쿠터">
-            <img class="hover" src="images/works/p4-wire.jpg" alt="" loading="lazy">
-          </span>
-          <span class="meta">
-            <span class="no">03</span>
-            <span class="title">Courier</span>
-            <span class="tag">Hard Surface</span>
-          </span>
-        </a>
-      </li>
-      <li>
-        <a class="card" href="#p6">
-          <span class="thumb">
-            <img src="images/works/p6.jpg" alt="스튜디오 배경 위 크롬 상판의 35mm 필름 카메라" loading="lazy">
-            <img class="hover" src="images/works/p6-wire.jpg" alt="" loading="lazy">
-          </span>
-          <span class="meta">
-            <span class="no">04</span>
-            <span class="title">Rangefinder</span>
-            <span class="tag">Hard Surface</span>
+            <span class="title">The Drowned Bell</span>
+            <span class="tag">Landmark</span>
           </span>
         </a>
       </li>
       <li>
         <a class="card" href="#p3">
           <span class="thumb">
-            <img src="images/works/p3.jpg" alt="오후 햇빛이 드는 방의 이끼색 라운지 체어" loading="lazy">
-            <img class="hover" src="images/works/p3-wire.jpg" alt="" loading="lazy">
+            <img src="images/works/w3.jpg" alt="오로라 아래 빙하 협곡 벽면에 새겨진 거대한 도서관" loading="lazy">
+            <img class="hover" src="images/works/w3-wire.jpg" alt="" loading="lazy">
           </span>
           <span class="meta">
-            <span class="no">05</span>
-            <span class="title">Lounge Chair</span>
-            <span class="tag">Furniture</span>
+            <span class="no">03</span>
+            <span class="title">Frost Archive</span>
+            <span class="tag">Vista</span>
           </span>
         </a>
       </li>
       <li>
-        <a class="card" href="#p5">
+        <a class="card" href="#p4">
           <span class="thumb">
-            <img src="images/works/p5.jpg" alt="호두나무 판 위의 도자기 세 점과 룩뎁 구" loading="lazy">
-            <img class="hover" src="images/works/p5-wire.jpg" alt="" loading="lazy">
+            <img src="images/works/w4.jpg" alt="붉은 사막 협곡을 가로질러 무너진 거대 돔으로 이어지는 수로교" loading="lazy">
+            <img class="hover" src="images/works/w4-wire.jpg" alt="" loading="lazy">
           </span>
           <span class="meta">
-            <span class="no">06</span>
-            <span class="title">Glaze Study</span>
-            <span class="tag">Look-dev</span>
+            <span class="no">04</span>
+            <span class="title">Cinder Causeway</span>
+            <span class="tag">Level Art</span>
           </span>
         </a>
       </li>
@@ -148,16 +123,16 @@
 
     <section id="about" class="about">
       <h2 class="sec">About</h2>
-      <p class="about-lead">캐릭터 · 오브젝트 제작</p>
+      <p class="about-lead">거대한 세계 · 환경 제작</p>
       <div class="about-grid">
         <div>
           <h3 class="mono">Software</h3>
           <ul class="rows">
-            <li><span>Blender</span><span class="mono">Modeling · Cycles</span></li>
-            <li><span>Unreal Engine 5</span><span class="mono">Real-time</span></li>
-            <li><span>Substance 3D Painter</span><span class="mono">Texturing</span></li>
-            <li><span>ZBrush</span><span class="mono">Sculpt</span></li>
-            <li><span>Marvelous Designer</span><span class="mono">Cloth</span></li>
+            <li><span>Unreal Engine 5</span><span class="mono">World · Lumen</span></li>
+            <li><span>Houdini</span><span class="mono">Procedural</span></li>
+            <li><span>Gaea</span><span class="mono">Terrain</span></li>
+            <li><span>Blender</span><span class="mono">Modeling · Kitbash</span></li>
+            <li><span>Substance 3D Designer</span><span class="mono">Materials</span></li>
           </ul>
         </div>
         <div>
@@ -188,62 +163,18 @@
     <a href="#top">Top ↑</a>
   </footer>
 
-  <article id="p2" class="detail" aria-labelledby="p2-t">
-    <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
-    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p2-t">
-    <header class="d-bar">
-      <span class="mono">01 / 06</span>
-      <h2 id="p2-t">Rider</h2>
-      <a class="close" href="#work" aria-label="닫기">Close ✕</a>
-    </header>
-    <div class="d-body">
-      <div class="viewer" data-show="final">
-        <div class="v-bar">
-          <span class="v-info mono">Persp · Blender · ZBrush</span>
-          <div class="switch" role="group" aria-label="Shading">
-            <button type="button" data-pass="final" aria-pressed="true">Render</button>
-            <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
-            <button type="button" data-pass="wire" aria-pressed="false">Wire</button>
-            <button type="button" data-pass="split" aria-pressed="false">Split</button>
-          </div>
-        </div>
-        <div class="v-canvas">
-          <img data-pass="final" src="images/works/p2.jpg" alt="T자 포즈로 선 배달 라이더 3D 캐릭터" loading="lazy">
-          <img data-pass="clay" src="images/works/p2-clay.jpg" alt="" loading="lazy">
-          <img data-pass="wire" src="images/works/p2-wire.jpg" alt="" loading="lazy">
-          <span class="split-handle" aria-hidden="true"></span>
-        </div>
-      </div>
-      <aside class="props">
-        <p class="d-line">게임용 캐릭터, T-pose.</p>
-        <dl>
-          <div><dt>Category</dt><dd>Character</dd></div>
-          <div><dt>Engine</dt><dd>Blender · ZBrush</dd></div>
-          <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Triangles</dt><dd>38,600</dd></div>
-          <div><dt>Textures</dt><dd>4K × 5 UDIM</dd></div>
-          <div><dt>Render</dt><dd>Game-ready</dd></div>
-        </dl>
-        <nav class="d-nav" aria-label="작품 이동">
-          <a href="#p5"><span class="mono">Prev</span>Glaze Study</a>
-          <a href="#p1"><span class="mono">Next</span>Field Recorder</a>
-        </nav>
-      </aside>
-    </div>
-    </div>
-  </article>
   <article id="p1" class="detail" aria-labelledby="p1-t">
     <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
     <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p1-t">
     <header class="d-bar">
-      <span class="mono">02 / 06</span>
-      <h2 id="p1-t">Field Recorder</h2>
+      <span class="mono">01 / 04</span>
+      <h2 id="p1-t">Colossus Vale</h2>
       <a class="close" href="#work" aria-label="닫기">Close ✕</a>
     </header>
     <div class="d-body">
       <div class="viewer" data-show="final">
         <div class="v-bar">
-          <span class="v-info mono">Persp · Blender · Cycles</span>
+          <span class="v-info mono">Persp · UE5 · Lumen</span>
           <div class="switch" role="group" aria-label="Shading">
             <button type="button" data-pass="final" aria-pressed="true">Render</button>
             <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
@@ -252,42 +183,53 @@
           </div>
         </div>
         <div class="v-canvas">
-          <img data-pass="final" src="images/works/p1.jpg" alt="스튜디오 배경 위 올리브그레이 휴대용 녹음기" loading="lazy">
-          <img data-pass="clay" src="images/works/p1-clay.jpg" alt="" loading="lazy">
-          <img data-pass="wire" src="images/works/p1-wire.jpg" alt="" loading="lazy">
+          <img data-pass="final" src="images/works/w1.jpg" alt="안개 낀 계곡에 쓰러진 거대한 석상 위에 세워진 도시, 황금빛 노을" loading="lazy">
+          <img data-pass="clay" src="images/works/w1-clay.jpg" alt="" loading="lazy">
+          <img data-pass="wire" src="images/works/w1-wire.jpg" alt="" loading="lazy">
+          <img data-pass="d1" src="images/works/w1-d1.jpg" alt="" loading="lazy">
+          <img data-pass="d2" src="images/works/w1-d2.jpg" alt="" loading="lazy">
+          <img data-pass="d3" src="images/works/w1-d3.jpg" alt="" loading="lazy">
           <span class="split-handle" aria-hidden="true"></span>
         </div>
       </div>
       <aside class="props">
-        <p class="d-line">실측한 녹음기를 1:1로 모델링.</p>
+        <p class="d-line">쓰러진 거신의 등 위에 세워진 도시.</p>
+        <div class="cuts" role="group" aria-label="Detail cuts">
+          <h3 class="mono">Detail cuts</h3>
+          <div class="cut-row">
+            <button type="button" data-pass="d1" aria-pressed="false"><img src="images/works/w1-d1.jpg" alt="물이 쏟아지는 거신의 반쯤 묻힌 얼굴" loading="lazy"></button>
+            <button type="button" data-pass="d2" aria-pressed="false"><img src="images/works/w1-d2.jpg" alt="거신의 어깨 위로 이어진 계단과 거리" loading="lazy"></button>
+            <button type="button" data-pass="d3" aria-pressed="false"><img src="images/works/w1-d3.jpg" alt="절벽 순례길의 작은 사당에서 올려다본 거신" loading="lazy"></button>
+          </div>
+        </div>
         <dl>
-          <div><dt>Category</dt><dd>Product</dd></div>
-          <div><dt>Engine</dt><dd>Blender · Cycles</dd></div>
+          <div><dt>Category</dt><dd>Open World Vista</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine 5 · Houdini</dd></div>
           <div><dt>Year</dt><dd>2026</dd></div>
-          <div><dt>Triangles</dt><dd>184,200</dd></div>
-          <div><dt>Textures</dt><dd>4K × 3 UDIM</dd></div>
-          <div><dt>Render</dt><dd>21 min / 4K</dd></div>
+          <div><dt>Scale</dt><dd>6.4 km²</dd></div>
+          <div><dt>Triangles</dt><dd>1.2B · Nanite</dd></div>
+          <div><dt>Render</dt><dd>Lumen · Real-time</dd></div>
         </dl>
         <nav class="d-nav" aria-label="작품 이동">
-          <a href="#p2"><span class="mono">Prev</span>Rider</a>
-          <a href="#p4"><span class="mono">Next</span>Courier</a>
+          <a href="#p4"><span class="mono">Prev</span>Cinder Causeway</a>
+          <a href="#p2"><span class="mono">Next</span>The Drowned Bell</a>
         </nav>
       </aside>
     </div>
     </div>
   </article>
-  <article id="p4" class="detail" aria-labelledby="p4-t">
+  <article id="p2" class="detail" aria-labelledby="p2-t">
     <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
-    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p4-t">
+    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p2-t">
     <header class="d-bar">
-      <span class="mono">03 / 06</span>
-      <h2 id="p4-t">Courier</h2>
+      <span class="mono">02 / 04</span>
+      <h2 id="p2-t">The Drowned Bell</h2>
       <a class="close" href="#work" aria-label="닫기">Close ✕</a>
     </header>
     <div class="d-body">
       <div class="viewer" data-show="final">
         <div class="v-bar">
-          <span class="v-info mono">Persp · Blender · Cycles</span>
+          <span class="v-info mono">Persp · UE5 · Blender</span>
           <div class="switch" role="group" aria-label="Shading">
             <button type="button" data-pass="final" aria-pressed="true">Render</button>
             <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
@@ -296,69 +238,36 @@
           </div>
         </div>
         <div class="v-canvas">
-          <img data-pass="final" src="images/works/p4.jpg" alt="어두운 스튜디오 배경 위 배달용 전기 스쿠터" loading="lazy">
-          <img data-pass="clay" src="images/works/p4-clay.jpg" alt="" loading="lazy">
-          <img data-pass="wire" src="images/works/p4-wire.jpg" alt="" loading="lazy">
+          <img data-pass="final" src="images/works/w2.jpg" alt="폭풍 치는 범람한 바다 위로 솟은 거대한 고딕 종탑 요새" loading="lazy">
+          <img data-pass="clay" src="images/works/w2-clay.jpg" alt="" loading="lazy">
+          <img data-pass="wire" src="images/works/w2-wire.jpg" alt="" loading="lazy">
+          <img data-pass="d1" src="images/works/w2-d1.jpg" alt="" loading="lazy">
+          <img data-pass="d2" src="images/works/w2-d2.jpg" alt="" loading="lazy">
+          <img data-pass="d3" src="images/works/w2-d3.jpg" alt="" loading="lazy">
           <span class="split-handle" aria-hidden="true"></span>
         </div>
       </div>
       <aside class="props">
-        <p class="d-line">골목마다 서 있는 배달 스쿠터.</p>
-        <dl>
-          <div><dt>Category</dt><dd>Hard Surface</dd></div>
-          <div><dt>Engine</dt><dd>Blender · Cycles</dd></div>
-          <div><dt>Year</dt><dd>2025</dd></div>
-          <div><dt>Triangles</dt><dd>412,000</dd></div>
-          <div><dt>Textures</dt><dd>4K × 6 UDIM</dd></div>
-          <div><dt>Render</dt><dd>33 min / 4K</dd></div>
-        </dl>
-        <nav class="d-nav" aria-label="작품 이동">
-          <a href="#p1"><span class="mono">Prev</span>Field Recorder</a>
-          <a href="#p6"><span class="mono">Next</span>Rangefinder</a>
-        </nav>
-      </aside>
-    </div>
-    </div>
-  </article>
-  <article id="p6" class="detail" aria-labelledby="p6-t">
-    <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
-    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p6-t">
-    <header class="d-bar">
-      <span class="mono">04 / 06</span>
-      <h2 id="p6-t">Rangefinder</h2>
-      <a class="close" href="#work" aria-label="닫기">Close ✕</a>
-    </header>
-    <div class="d-body">
-      <div class="viewer" data-show="final">
-        <div class="v-bar">
-          <span class="v-info mono">Persp · Blender · Cycles</span>
-          <div class="switch" role="group" aria-label="Shading">
-            <button type="button" data-pass="final" aria-pressed="true">Render</button>
-            <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
-            <button type="button" data-pass="wire" aria-pressed="false">Wire</button>
-            <button type="button" data-pass="split" aria-pressed="false">Split</button>
+        <p class="d-line">범람한 바다 위로 솟은 종탑 요새.</p>
+        <div class="cuts" role="group" aria-label="Detail cuts">
+          <h3 class="mono">Detail cuts</h3>
+          <div class="cut-row">
+            <button type="button" data-pass="d1" aria-pressed="false"><img src="images/works/w2-d1.jpg" alt="종루에 매달린 따개비 덮인 청동 종" loading="lazy"></button>
+            <button type="button" data-pass="d2" aria-pressed="false"><img src="images/works/w2-d2.jpg" alt="빛이 쏟아지는 물에 잠긴 성당 회랑" loading="lazy"></button>
+            <button type="button" data-pass="d3" aria-pressed="false"><img src="images/works/w2-d3.jpg" alt="파도 속으로 탑을 붙든 거대한 사슬" loading="lazy"></button>
           </div>
         </div>
-        <div class="v-canvas">
-          <img data-pass="final" src="images/works/p6.jpg" alt="스튜디오 배경 위 크롬 상판의 35mm 필름 카메라" loading="lazy">
-          <img data-pass="clay" src="images/works/p6-clay.jpg" alt="" loading="lazy">
-          <img data-pass="wire" src="images/works/p6-wire.jpg" alt="" loading="lazy">
-          <span class="split-handle" aria-hidden="true"></span>
-        </div>
-      </div>
-      <aside class="props">
-        <p class="d-line">35mm 레인지파인더 카메라.</p>
         <dl>
-          <div><dt>Category</dt><dd>Hard Surface</dd></div>
-          <div><dt>Engine</dt><dd>Blender · Cycles</dd></div>
-          <div><dt>Year</dt><dd>2025</dd></div>
-          <div><dt>Triangles</dt><dd>226,800</dd></div>
-          <div><dt>Textures</dt><dd>4K × 4 UDIM</dd></div>
-          <div><dt>Render</dt><dd>24 min / 4K</dd></div>
+          <div><dt>Category</dt><dd>Landmark</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine 5 · Blender</dd></div>
+          <div><dt>Year</dt><dd>2026</dd></div>
+          <div><dt>Scale</dt><dd>Tower 1,140 m</dd></div>
+          <div><dt>Triangles</dt><dd>820M · Nanite</dd></div>
+          <div><dt>Render</dt><dd>Lumen · Real-time</dd></div>
         </dl>
         <nav class="d-nav" aria-label="작품 이동">
-          <a href="#p4"><span class="mono">Prev</span>Courier</a>
-          <a href="#p3"><span class="mono">Next</span>Lounge Chair</a>
+          <a href="#p1"><span class="mono">Prev</span>Colossus Vale</a>
+          <a href="#p3"><span class="mono">Next</span>Frost Archive</a>
         </nav>
       </aside>
     </div>
@@ -368,14 +277,14 @@
     <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
     <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p3-t">
     <header class="d-bar">
-      <span class="mono">05 / 06</span>
-      <h2 id="p3-t">Lounge Chair</h2>
+      <span class="mono">03 / 04</span>
+      <h2 id="p3-t">Frost Archive</h2>
       <a class="close" href="#work" aria-label="닫기">Close ✕</a>
     </header>
     <div class="d-body">
       <div class="viewer" data-show="final">
         <div class="v-bar">
-          <span class="v-info mono">Persp · Blender · Cycles</span>
+          <span class="v-info mono">Persp · UE5 · Gaea</span>
           <div class="switch" role="group" aria-label="Shading">
             <button type="button" data-pass="final" aria-pressed="true">Render</button>
             <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
@@ -384,68 +293,91 @@
           </div>
         </div>
         <div class="v-canvas">
-          <img data-pass="final" src="images/works/p3.jpg" alt="오후 햇빛이 드는 방의 이끼색 라운지 체어" loading="lazy">
-          <img data-pass="clay" src="images/works/p3-clay.jpg" alt="" loading="lazy">
-          <img data-pass="wire" src="images/works/p3-wire.jpg" alt="" loading="lazy">
+          <img data-pass="final" src="images/works/w3.jpg" alt="오로라 아래 빙하 협곡 벽면에 새겨진 거대한 도서관" loading="lazy">
+          <img data-pass="clay" src="images/works/w3-clay.jpg" alt="" loading="lazy">
+          <img data-pass="wire" src="images/works/w3-wire.jpg" alt="" loading="lazy">
+          <img data-pass="d1" src="images/works/w3-d1.jpg" alt="" loading="lazy">
+          <img data-pass="d2" src="images/works/w3-d2.jpg" alt="" loading="lazy">
+          <img data-pass="d3" src="images/works/w3-d3.jpg" alt="" loading="lazy">
           <span class="split-handle" aria-hidden="true"></span>
         </div>
       </div>
       <aside class="props">
-        <p class="d-line">원목, 부클레, 리넨 — 세 가지 촉감.</p>
+        <p class="d-line">빙하 협곡 벽에 새겨진 도서관.</p>
+        <div class="cuts" role="group" aria-label="Detail cuts">
+          <h3 class="mono">Detail cuts</h3>
+          <div class="cut-row">
+            <button type="button" data-pass="d1" aria-pressed="false"><img src="images/works/w3-d1.jpg" alt="등불이 밝힌 얼음 서가 회랑" loading="lazy"></button>
+            <button type="button" data-pass="d2" aria-pressed="false"><img src="images/works/w3-d2.jpg" alt="입구를 지키는 얼어붙은 서기관 석상" loading="lazy"></button>
+            <button type="button" data-pass="d3" aria-pressed="false"><img src="images/works/w3-d3.jpg" alt="오로라 아래 협곡을 가로지르는 줄다리" loading="lazy"></button>
+          </div>
+        </div>
         <dl>
-          <div><dt>Category</dt><dd>Furniture</dd></div>
-          <div><dt>Engine</dt><dd>Blender · Cycles</dd></div>
+          <div><dt>Category</dt><dd>Vista · Interior</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine 5 · Gaea</dd></div>
           <div><dt>Year</dt><dd>2025</dd></div>
-          <div><dt>Triangles</dt><dd>96,400 + curves</dd></div>
-          <div><dt>Textures</dt><dd>4K × 4</dd></div>
-          <div><dt>Render</dt><dd>27 min / 4K</dd></div>
+          <div><dt>Scale</dt><dd>Canyon 3.2 km</dd></div>
+          <div><dt>Triangles</dt><dd>640M · Nanite</dd></div>
+          <div><dt>Render</dt><dd>Lumen · Real-time</dd></div>
         </dl>
         <nav class="d-nav" aria-label="작품 이동">
-          <a href="#p6"><span class="mono">Prev</span>Rangefinder</a>
-          <a href="#p5"><span class="mono">Next</span>Glaze Study</a>
+          <a href="#p2"><span class="mono">Prev</span>The Drowned Bell</a>
+          <a href="#p4"><span class="mono">Next</span>Cinder Causeway</a>
         </nav>
       </aside>
     </div>
     </div>
   </article>
-  <article id="p5" class="detail" aria-labelledby="p5-t">
+  <article id="p4" class="detail" aria-labelledby="p4-t">
     <a class="d-backdrop" href="#work" tabindex="-1" aria-hidden="true"></a>
-    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p5-t">
+    <div class="d-panel" role="dialog" aria-modal="true" aria-labelledby="p4-t">
     <header class="d-bar">
-      <span class="mono">06 / 06</span>
-      <h2 id="p5-t">Glaze Study</h2>
+      <span class="mono">04 / 04</span>
+      <h2 id="p4-t">Cinder Causeway</h2>
       <a class="close" href="#work" aria-label="닫기">Close ✕</a>
     </header>
     <div class="d-body">
       <div class="viewer" data-show="final">
         <div class="v-bar">
-          <span class="v-info mono">Persp · Blender · Cycles</span>
+          <span class="v-info mono">Persp · UE5 · Houdini</span>
           <div class="switch" role="group" aria-label="Shading">
             <button type="button" data-pass="final" aria-pressed="true">Render</button>
             <button type="button" data-pass="clay" aria-pressed="false">Clay</button>
             <button type="button" data-pass="wire" aria-pressed="false">Wire</button>
+            <button type="button" data-pass="split" aria-pressed="false">Split</button>
           </div>
         </div>
         <div class="v-canvas">
-          <img data-pass="final" src="images/works/p5.jpg" alt="호두나무 판 위의 도자기 세 점과 룩뎁 구" loading="lazy">
-          <img data-pass="clay" src="images/works/p5-clay.jpg" alt="" loading="lazy">
-          <img data-pass="wire" src="images/works/p5-wire.jpg" alt="" loading="lazy">
+          <img data-pass="final" src="images/works/w4.jpg" alt="붉은 사막 협곡을 가로질러 무너진 거대 돔으로 이어지는 수로교" loading="lazy">
+          <img data-pass="clay" src="images/works/w4-clay.jpg" alt="" loading="lazy">
+          <img data-pass="wire" src="images/works/w4-wire.jpg" alt="" loading="lazy">
+          <img data-pass="d1" src="images/works/w4-d1.jpg" alt="" loading="lazy">
+          <img data-pass="d2" src="images/works/w4-d2.jpg" alt="" loading="lazy">
+          <img data-pass="d3" src="images/works/w4-d3.jpg" alt="" loading="lazy">
           <span class="split-handle" aria-hidden="true"></span>
         </div>
       </div>
       <aside class="props">
-        <p class="d-line">유약 셰이더 연구.</p>
+        <p class="d-line">붉은 사막을 가로지르는 끝없는 수로교.</p>
+        <div class="cuts" role="group" aria-label="Detail cuts">
+          <h3 class="mono">Detail cuts</h3>
+          <div class="cut-row">
+            <button type="button" data-pass="d1" aria-pressed="false"><img src="images/works/w4-d1.jpg" alt="교각 아래를 지나는 낙타 상단" loading="lazy"></button>
+            <button type="button" data-pass="d2" aria-pressed="false"><img src="images/works/w4-d2.jpg" alt="모래가 쏟아져 들어온 무너진 돔 내부" loading="lazy"></button>
+            <button type="button" data-pass="d3" aria-pressed="false"><img src="images/works/w4-d3.jpg" alt="풍화된 교각의 부조 조각" loading="lazy"></button>
+          </div>
+        </div>
         <dl>
-          <div><dt>Category</dt><dd>Look-dev</dd></div>
-          <div><dt>Engine</dt><dd>Blender · Cycles</dd></div>
+          <div><dt>Category</dt><dd>Level Art</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine 5 · Houdini</dd></div>
           <div><dt>Year</dt><dd>2025</dd></div>
-          <div><dt>Triangles</dt><dd>58,900</dd></div>
-          <div><dt>Textures</dt><dd>Procedural</dd></div>
-          <div><dt>Render</dt><dd>17 min / 4K</dd></div>
+          <div><dt>Scale</dt><dd>Bridge 9.6 km</dd></div>
+          <div><dt>Triangles</dt><dd>910M · Nanite</dd></div>
+          <div><dt>Render</dt><dd>Lumen · Real-time</dd></div>
         </dl>
         <nav class="d-nav" aria-label="작품 이동">
-          <a href="#p3"><span class="mono">Prev</span>Lounge Chair</a>
-          <a href="#p2"><span class="mono">Next</span>Rider</a>
+          <a href="#p3"><span class="mono">Prev</span>Frost Archive</a>
+          <a href="#p1"><span class="mono">Next</span>Colossus Vale</a>
         </nav>
       </aside>
     </div>

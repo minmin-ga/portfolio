@@ -7,13 +7,13 @@ const tick = () => {
 tick();
 setInterval(tick, 30000);
 
-document.querySelectorAll('.switch').forEach((sw) => {
-  const viewer = sw.closest('.viewer');
-  sw.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
+document.querySelectorAll('.detail').forEach((d) => {
+  const viewer = d.querySelector('.viewer');
+  d.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-pass]');
     if (!btn) return;
     viewer.dataset.show = btn.dataset.pass;
-    sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
+    d.querySelectorAll('button[data-pass]').forEach((b) => b.setAttribute('aria-pressed', b === btn));
   });
 });
 
@@ -168,74 +168,93 @@ document.querySelectorAll('.detail').forEach((d) => {
 });
 
 (() => {
-  const cv = document.getElementById('terrain');
-  if (!cv) return;
-  const ctx = cv.getContext('2d');
-  const box = cv.parentElement;
-  const COLS = 40, ROWS = 36, DZ = 1, FAR = ROWS * DZ, HALF = 24;
-  let w = 0, h = 0, dpr = 1;
-  const off = 6;
+  // Background: drifting fog layers that settle into topographic contour lines, in monochrome.
+  const cv = document.getElementById('atmos');
+  const gl = cv && cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'low-power' });
+  if (!gl) { if (cv) cv.remove(); return; }
 
-  const sstep = (a, b, v) => { const t = Math.min(Math.max((v - a) / (b - a), 0), 1); return t * t * (3 - 2 * t); };
-  const hills = (x, z) =>
-      0.55 + 0.30 * Math.sin(x * 0.21 + 0.8) * Math.cos(z * 0.16 + 0.3)
-    + 0.18 * Math.sin(x * 0.47 - z * 0.23 + 1.9)
-    + 0.08 * Math.sin(x * 0.9 + z * 0.41);
-  const height = (x, zw, zr) => {
-    const side = sstep(4, 17, Math.abs(x));
-    const far = sstep(FAR * 0.4, FAR * 0.9, zr);
-    const plain = 0.08 * Math.sin(x * 0.45 + zw * 0.35) * Math.sin(zw * 0.2);
-    return plain + (side * 7.5 + far * 7) * Math.max(0, hills(x, zw)) ** 1.6;
+  const vs = `#version 300 es
+  in vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }`;
+  const fs = `#version 300 es
+  precision highp float;
+  uniform vec2 res; uniform float t; uniform float scroll;
+  out vec4 o;
+  float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float n(vec2 p) {
+    vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+    return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y);
+  }
+  float fbm(vec2 p) {
+    float v = 0., a = .5;
+    mat2 r = mat2(.8, .6, -.6, .8);
+    for (int i = 0; i < 5; i++) { v += a * n(p); p = r * p * 2.03 + 11.7; a *= .5; }
+    return v;
+  }
+  void main() {
+    vec2 uv = gl_FragCoord.xy / res;
+    vec2 p = (gl_FragCoord.xy - .5 * res) / res.y * 2.2;
+    p.y -= scroll * .9;                       // fog drifts slower than the page: depth
+    float s = t * .014;
+    vec2 q = vec2(fbm(p + vec2(0., s)), fbm(p + vec2(5.2, 1.3) - s));
+    vec2 r = vec2(fbm(p + 3.6 * q + vec2(1.7, 9.2) + s * 1.4), fbm(p + 3.6 * q + vec2(8.3, 2.8)));
+    float v = fbm(p + 3.2 * r);
+
+    // one moonlit pool, upper right behind the key art; everything else falls off into night
+    vec2 m = vec2(.74, .86 + scroll * .35);
+    vec2 d = (uv - m) * vec2(res.x / res.y, 1.);
+    float moon = exp(-dot(d, d) * 2.6);
+    moon *= .92 + .08 * sin(t * .25);         // slow breathing
+    float rim = exp(-dot(d, d) * 14.);        // brighter core
+
+    float fog = smoothstep(.3, .9, v);
+    vec3 night = vec3(.030, .033, .040);
+    vec3 lit = vec3(.25, .27, .30);
+    vec3 col = night + (lit - night) * fog * (moon * .85 + rim * .35);
+    col += night * fog * .35;                 // barely-there fog in the dark
+
+    // contour lines only where the moonlight reaches, like terrain read by moonlight
+    float lv = v * 16.;
+    float w = fwidth(lv);
+    float line = 1. - smoothstep(0., w * 1.4, abs(fract(lv) - .5) - (.5 - w));
+    col += line * vec3(.10, .11, .12) * smoothstep(.05, .7, moon) * (.4 + .6 * smoothstep(.35, .75, r.x));
+
+    col *= mix(.65, 1., smoothstep(1.3, .3, length(uv - vec2(.6, .6))));
+    o = vec4(col, 1.);
+  }`;
+  const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+  const pr = gl.createProgram();
+  gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs));
+  gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(pr);
+  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const uRes = gl.getUniformLocation(pr, 'res'), uT = gl.getUniformLocation(pr, 't'), uS = gl.getUniformLocation(pr, 'scroll');
+
+  const SCALE = 0.6;
+  const size = () => {
+    cv.width = Math.round(innerWidth * SCALE); cv.height = Math.round(innerHeight * SCALE);
+    gl.viewport(0, 0, cv.width, cv.height);
+    gl.uniform2f(uRes, cv.width, cv.height);
   };
-
-  const resize = () => {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    w = box.clientWidth; h = box.clientHeight;
-    cv.width = w * dpr; cv.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw();
+  const t0 = performance.now() - 40000;
+  const frame = (now) => {
+    gl.uniform1f(uT, (now - t0) / 1000);
+    gl.uniform1f(uS, scrollY / Math.max(innerHeight, 1));
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-
-  const camY = 2.2, f = () => w * 0.85, horizon = () => h * 0.42;
-  const project = (x, y, z) => {
-    const zc = z + 0.6;
-    return [w / 2 + x / zc * f(), horizon() - (y - camY) / zc * f()];
+  size();
+  frame(performance.now());
+  addEventListener('resize', () => { size(); frame(performance.now()); });
+  if (reduce) { addEventListener('scroll', () => frame(performance.now()), { passive: true }); return; }
+  let last = 0;
+  const loop = (now) => {
+    if (now - last > 1000 / 24) { frame(now); last = now; }
+    requestAnimationFrame(loop);
   };
-
-  const BG = '#121314';
-  const draw = () => {
-    ctx.clearRect(0, 0, w, h);
-    const pts = [];
-    for (let r = 0; r <= ROWS; r++) {
-      const zr = r * DZ + 0.0001, zw = zr + off, row = [];
-      for (let c = 0; c <= COLS; c++) {
-        const x = (c - COLS / 2) * (2 * HALF / COLS);
-        row.push(project(x, height(x, zw, zr), zr));
-      }
-      pts.push({ zr, row });
-    }
-    ctx.lineWidth = 1;
-    ctx.lineJoin = 'round';
-
-    for (let r = ROWS; r >= 1; r--) {
-      const a = pts[r].row, b = pts[r - 1].row;
-      const fog = Math.pow(1 - pts[r].zr / FAR, 1.25);
-      ctx.strokeStyle = `rgba(214, 212, 207, ${0.2 + 0.6 * fog})`;
-      for (let c = 0; c < COLS; c++) {
-        ctx.beginPath();
-        ctx.moveTo(a[c][0], a[c][1]); ctx.lineTo(a[c + 1][0], a[c + 1][1]);
-        ctx.lineTo(b[c + 1][0], b[c + 1][1]); ctx.lineTo(b[c][0], b[c][1]);
-        ctx.closePath();
-        ctx.fillStyle = BG; ctx.fill();
-        ctx.stroke();
-      }
-    }
-
-    ctx.strokeStyle = 'rgba(126, 186, 72, .6)';
-    ctx.beginPath();
-    pts.forEach(({ row }, r) => { const [x, y] = row[COLS / 2]; r ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
-    ctx.stroke();
-  };
-
-  new ResizeObserver(resize).observe(box);
+  requestAnimationFrame(loop);
 })();

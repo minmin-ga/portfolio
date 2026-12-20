@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colossus Vale — Minji Kim</title>
+  <meta name="description" content="신이 쓰러진 자리에 사람들이 도시를 세웠다. 수백 년이 지난 지금도, 거신의 눈에서는 물이 흐른다.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="case">
+  <canvas id="atmos" aria-hidden="true"></canvas>
+  <header class="bar">
+    <a class="logo" href="../index.html">Minji Kim</a>
+    <nav aria-label="주 메뉴">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <p class="status mono"><i class="dot" aria-hidden="true"></i>Open to internships 2027</p>
+  </header>
+  <main id="top">
+    <section class="cs-hero">
+      <img class="hero-img" src="../../images/works/w1.jpg" alt="달빛 아래 안개 낀 계곡에 쓰러진 거대한 석상과 그 위에 세워진 도시" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="cs-title">
+        <p class="eyebrow mono">01 / 04 — Open World Vista · 2026</p>
+        <h1>Colossus Vale</h1>
+        <p class="cs-story">신이 쓰러진 자리에 사람들이 도시를 세웠다. 수백 년이 지난 지금도, 거신의 눈에서는 물이 흐른다.</p>
+      </div>
+    </section>
+
+    <section class="cs-overview">
+      <div class="cs-brief reveal">
+        <p class="label mono">Brief</p>
+        <p>쓰러진 거신의 몸 위에 수백 년에 걸쳐 쌓인 도시를 하나의 오픈월드 비스타로 설계했습니다. 플레이어가 절벽 순례길 끝에서 처음 계곡을 내려다보는 순간을 목표 장면으로 정하고, 그 한 컷에서 세계의 역사와 규모가 동시에 읽히도록 만들었습니다.</p>
+        <p>거신의 실루엣이 먼저 읽히고, 그다음 도시, 마지막으로 폭포와 순례자가 보이도록 명도 단계를 세 겹으로 나눴습니다.</p>
+      </div>
+      <dl class="cs-facts reveal">
+          <div><dt>Role</dt><dd>Solo — layout, modeling, lighting</dd></div>
+          <div><dt>Duration</dt><dd>9 weeks</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
+          <div><dt>Tools</dt><dd>Houdini · Gaea · Blender · Substance 3D Designer</dd></div>
+          <div><dt>Scale</dt><dd>6.4 km²</dd></div>
+          <div><dt>Triangles</dt><dd>1.2B · Nanite</dd></div>
+          <div><dt>Render</dt><dd>Lumen · real-time</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs-break">
+      <div class="sec-head reveal">
+        <h2>Breakdown</h2>
+        <span class="mono">Clay → Final</span>
+      </div>
+      <div class="compare reveal" style="--x: 50%">
+        <img src="../../images/works/w1.jpg" alt="Colossus Vale 최종 렌더">
+        <img class="c-clay" src="../../images/works/w1-clay.jpg" alt="Colossus Vale 클레이 렌더" loading="lazy">
+        <span class="c-tag mono c-l">Clay</span><span class="c-tag mono c-r">Final</span>
+        <span class="c-handle" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="클레이와 최종 렌더 비교">
+      </div>
+      <figure class="shot reveal">
+        <img src="../../images/works/w1-wire.jpg" alt="Colossus Vale 와이어프레임" loading="lazy" data-zoom>
+        <figcaption class="mono">Wireframe — Nanite meshes · modular kit</figcaption>
+      </figure>
+      <ol class="notes">
+        <li class="reveal"><span class="mono">01</span><h3>Composition</h3><p>거신의 얼굴과 폭포를 화면 오른쪽 3분의 1에 두고, 전경 순례자의 작은 실루엣으로 규모를 읽히게 했습니다.</p></li>
+        <li class="reveal"><span class="mono">02</span><h3>Lighting</h3><p>달빛 하나를 키 라이트로 쓰고, 도시 창문의 따뜻한 점광은 시선이 머물 곳에만 남겨 개수를 제한했습니다.</p></li>
+        <li class="reveal"><span class="mono">03</span><h3>Production</h3><p>Houdini로 거신의 등 곡면을 따라 건물을 절차적으로 배치하고, 42종 모듈 키트로 도시 전체를 구성했습니다.</p></li>
+      </ol>
+    </section>
+
+    <section class="cs-details">
+      <div class="sec-head reveal">
+        <h2>Details</h2>
+        <span class="mono">03 shots</span>
+      </div>
+      <figure class="shot wide reveal">
+        <img src="../../images/works/w1-d1.jpg" alt="물이 흘러내리는 거신의 얼굴. 균열과 이끼는 Substance Designer 타일 머티리얼 3종을 블렌딩." loading="lazy" data-zoom>
+        <figcaption><span class="mono">D1</span>물이 흘러내리는 거신의 얼굴. 균열과 이끼는 Substance Designer 타일 머티리얼 3종을 블렌딩.</figcaption>
+      </figure>
+      <div class="pair">
+        <figure class="shot reveal">
+          <img src="../../images/works/w1-d2.jpg" alt="거신의 어깨 위 거리. 계단과 아치는 같은 모듈 키트에서 조합." loading="lazy" data-zoom>
+          <figcaption><span class="mono">D2</span>거신의 어깨 위 거리. 계단과 아치는 같은 모듈 키트에서 조합.</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <img src="../../images/works/w1-d3.jpg" alt="순례길의 작은 사당. 촛불 하나로 전경과 원경의 색 온도를 대비." loading="lazy" data-zoom>
+          <figcaption><span class="mono">D3</span>순례길의 작은 사당. 촛불 하나로 전경과 원경의 색 온도를 대비.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <a class="cs-next" href="the-drowned-bell.html">
+      <img src="../../images/works/w2.jpg" alt="" loading="lazy">
+      <span class="cs-next-copy">
+        <span class="mono">Next project — 02 / 04</span>
+        <strong>The Drowned Bell</strong>
+      </span>
+    </a>
+  </main>
+  <nav class="rail" aria-label="작업 이동">
+    <a class="rail-step" href="cinder-causeway.html" rel="prev" aria-label="이전 작업: Cinder Causeway">←</a>
+    <ol>
+      <li><a class="rail-item" href="colossus-vale.html" aria-current="page" data-title="Colossus Vale">
+        <img src="../../images/works/thumbs/w1.jpg" alt="">
+        <span class="rail-no mono">01</span><span class="rail-title">Colossus Vale</span>
+      </a></li>
+      <li><a class="rail-item" href="the-drowned-bell.html" data-title="The Drowned Bell">
+        <img src="../../images/works/thumbs/w2.jpg" alt="">
+        <span class="rail-no mono">02</span><span class="rail-title">The Drowned Bell</span>
+      </a></li>
+      <li><a class="rail-item" href="frost-archive.html" data-title="Frost Archive">
+        <img src="../../images/works/thumbs/w3.jpg" alt="">
+        <span class="rail-no mono">03</span><span class="rail-title">Frost Archive</span>
+      </a></li>
+      <li><a class="rail-item" href="cinder-causeway.html" data-title="Cinder Causeway">
+        <img src="../../images/works/thumbs/w4.jpg" alt="">
+        <span class="rail-no mono">04</span><span class="rail-title">Cinder Causeway</span>
+      </a></li>
+    </ol>
+    <a class="rail-step" href="the-drowned-bell.html" rel="next" aria-label="다음 작업: The Drowned Bell">→</a>
+    <a class="rail-all mono" href="../index.html#work">All</a>
+  </nav>
+  <footer class="foot mono">
+    <span>© 2026 Minji Kim</span>
+    <span>Seoul <span class="clock">--:--</span></span>
+    <a href="#top">Top ↑</a>
+  </footer>
+  <dialog class="lightbox" aria-label="이미지 크게 보기"><img alt=""><button type="button" class="lb-close mono" aria-label="닫기">Close ✕</button></dialog>
+  <script src="../script.js"></script>
+</body>
+</html>

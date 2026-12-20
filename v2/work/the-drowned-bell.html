@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Drowned Bell — Minji Kim</title>
+  <meta name="description" content="바다가 도시를 삼킨 뒤에도 종은 매일 저녁 울린다. 들을 사람이 남아 있지 않아도.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="case">
+  <canvas id="atmos" aria-hidden="true"></canvas>
+  <header class="bar">
+    <a class="logo" href="../index.html">Minji Kim</a>
+    <nav aria-label="주 메뉴">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <p class="status mono"><i class="dot" aria-hidden="true"></i>Open to internships 2027</p>
+  </header>
+  <main id="top">
+    <section class="cs-hero">
+      <img class="hero-img" src="../../images/works/w2.jpg" alt="흐린 저녁 거친 바다 위로 솟은 거대한 고딕 종탑 요새" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="cs-title">
+        <p class="eyebrow mono">02 / 04 — Landmark · 2026</p>
+        <h1>The Drowned Bell</h1>
+        <p class="cs-story">바다가 도시를 삼킨 뒤에도 종은 매일 저녁 울린다. 들을 사람이 남아 있지 않아도.</p>
+      </div>
+    </section>
+
+    <section class="cs-overview">
+      <div class="cs-brief reveal">
+        <p class="label mono">Brief</p>
+        <p>레벨의 최종 목적지로 쓰일 랜드마크입니다. 어디서든 보이는 실루엣이 필요했기 때문에 종탑의 수직선을 최대한 단순하게 유지하고, 디테일은 사람 눈높이 아래로 몰았습니다.</p>
+        <p>폭풍 장면이 과장되지 않도록 하늘은 청회색과 따뜻한 회색 두 톤만 섞고, 빛은 구름 틈 한 곳에서만 새어 나오게 했습니다.</p>
+      </div>
+      <dl class="cs-facts reveal">
+          <div><dt>Role</dt><dd>Solo — landmark design, modeling, lighting</dd></div>
+          <div><dt>Duration</dt><dd>7 weeks</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine 5</dd></div>
+          <div><dt>Tools</dt><dd>Blender · Substance 3D Painter · Houdini</dd></div>
+          <div><dt>Scale</dt><dd>Tower 1,140 m</dd></div>
+          <div><dt>Triangles</dt><dd>820M · Nanite</dd></div>
+          <div><dt>Render</dt><dd>Lumen · real-time</dd></div>
+      </dl>
+    </section>
+
+    <section class="cs-break">
+      <div class="sec-head reveal">
+        <h2>Breakdown</h2>
+        <span class="mono">Clay → Final</span>
+      </div>
+      <div class="compare reveal" style="--x: 50%">
+        <img src="../../images/works/w2.jpg" alt="The Drowned Bell 최종 렌더">
+        <img class="c-clay" src="../../images/works/w2-clay.jpg" alt="The Drowned Bell 클레이 렌더" loading="lazy">
+        <span class="c-tag mono c-l">Clay</span><span class="c-tag mono c-r">Final</span>
+        <span class="c-handle" aria-hidden="true"></span>
+        <input type="range" min="0" max="100" value="50" aria-label="클레이와 최종 렌더 비교">
+      </div>
+      <figure class="shot reveal">
+        <img src="../../images/works/w2-wire.jpg" alt="The Drowned Bell 와이어프레임" loading="lazy" data-zoom>
+        <figcaption class="mono">Wireframe — Nanite meshes · modular kit</figcaption>
+      </figure>
+      <ol class="notes">
+        <li class="reveal"><span class="mono">01</span><h3>Silhouette</h3><p>먼 거리에서도 종루가 읽히도록 탑의 외곽선을 세 단계 계단형으로 단순화했습니다.</p></li>
+        <li class="reveal"><span class="mono">02</span><h3>Sky &amp; Water</h3><p>채도를 올리지 않고 두 하늘 톤의 명도 차이만으로 깊이를 냈습니다. 바다는 FFT 파도에 스플라인 거품을 얹었습니다.</p></li>
+        <li class="reveal"><span class="mono">03</span><h3>Production</h3><p>60종 고딕 모듈과 데칼로 파사드를 조립하고, 침수 높이에 따라 젖은 머티리얼을 마스크로 전환했습니다.</p></li>
+      </ol>
+    </section>
+
+    <section class="cs-details">
+      <div class="sec-head reveal">
+        <h2>Details</h2>
+        <span class="mono">03 shots</span>
+      </div>
+      <figure class="shot wide reveal">
+        <img src="../../images/works/w2-d1.jpg" alt="종루 안쪽. 녹청은 채도를 낮춘 레이어 두 장으로만 표현." loading="lazy" data-zoom>
+        <figcaption><span class="mono">D1</span>종루 안쪽. 녹청은 채도를 낮춘 레이어 두 장으로만 표현.</figcaption>
+      </figure>
+      <div class="pair">
+        <figure class="shot reveal">
+          <img src="../../images/works/w2-d2.jpg" alt="물에 잠긴 회랑. 장미창을 지나는 확산광 하나로 공간을 정리." loading="lazy" data-zoom>
+          <figcaption><span class="mono">D2</span>물에 잠긴 회랑. 장미창을 지나는 확산광 하나로 공간을 정리.</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <img src="../../images/works/w2-d3.jpg" alt="탑을 붙든 닻사슬. 파도 충돌부에만 거품 디테일을 집중." loading="lazy" data-zoom>
+          <figcaption><span class="mono">D3</span>탑을 붙든 닻사슬. 파도 충돌부에만 거품 디테일을 집중.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <a class="cs-next" href="frost-archive.html">
+      <img src="../../images/works/w3.jpg" alt="" loading="lazy">
+      <span class="cs-next-copy">
+        <span class="mono">Next project — 03 / 04</span>
+        <strong>Frost Archive</strong>
+      </span>
+    </a>
+  </main>
+  <nav class="rail" aria-label="작업 이동">
+    <a class="rail-step" href="colossus-vale.html" rel="prev" aria-label="이전 작업: Colossus Vale">←</a>
+    <ol>
+      <li><a class="rail-item" href="colossus-vale.html" data-title="Colossus Vale">
+        <img src="../../images/works/thumbs/w1.jpg" alt="">
+        <span class="rail-no mono">01</span><span class="rail-title">Colossus Vale</span>
+      </a></li>
+      <li><a class="rail-item" href="the-drowned-bell.html" aria-current="page" data-title="The Drowned Bell">
+        <img src="../../images/works/thumbs/w2.jpg" alt="">
+        <span class="rail-no mono">02</span><span class="rail-title">The Drowned Bell</span>
+      </a></li>
+      <li><a class="rail-item" href="frost-archive.html" data-title="Frost Archive">
+        <img src="../../images/works/thumbs/w3.jpg" alt="">
+        <span class="rail-no mono">03</span><span class="rail-title">Frost Archive</span>
+      </a></li>
+      <li><a class="rail-item" href="cinder-causeway.html" data-title="Cinder Causeway">
+        <img src="../../images/works/thumbs/w4.jpg" alt="">
+        <span class="rail-no mono">04</span><span class="rail-title">Cinder Causeway</span>
+      </a></li>
+    </ol>
+    <a class="rail-step" href="frost-archive.html" rel="next" aria-label="다음 작업: Frost Archive">→</a>
+    <a class="rail-all mono" href="../index.html#work">All</a>
+  </nav>
+  <footer class="foot mono">
+    <span>© 2026 Minji Kim</span>
+    <span>Seoul <span class="clock">--:--</span></span>
+    <a href="#top">Top ↑</a>
+  </footer>
+  <dialog class="lightbox" aria-label="이미지 크게 보기"><img alt=""><button type="button" class="lb-close mono" aria-label="닫기">Close ✕</button></dialog>
+  <script src="../script.js"></script>
+</body>
+</html>

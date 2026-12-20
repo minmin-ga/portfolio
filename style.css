@@ -113,7 +113,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .viewer[data-show="final"] img[data-pass="final"],
 .viewer[data-show="clay"]  img[data-pass="clay"],
-.viewer[data-show="wire"]  img[data-pass="wire"] { opacity: 1; }
+.viewer[data-show="wire"]  img[data-pass="wire"],
+.viewer[data-show="d1"] img[data-pass="d1"],
+.viewer[data-show="d2"] img[data-pass="d2"],
+.viewer[data-show="d3"] img[data-pass="d3"] { opacity: 1; }
 
 .switch {
   display: flex;
@@ -146,8 +149,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
     linear-gradient(var(--axis-x), var(--axis-x)) 0 64% / 100% 1px no-repeat,
     linear-gradient(var(--axis-y), var(--axis-y)) 71% 0 / 1px 100% no-repeat,
     linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 48px 48px,
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 48px,
-    var(--bg);
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 48px;
 }
 .hero-top { display: flex; justify-content: space-between; color: var(--muted); }
 .hero-top a:hover { color: var(--text); }
@@ -206,9 +208,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
   align-content: center;
   padding: 28px 0 40px;
 }
-.terrain { border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
-.terrain .v-canvas { background: #121314; }
-#terrain { display: block; width: 100%; height: 100%; }
+.showcase { border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 30px 80px rgba(0,0,0,.45); transition: border-color .3s; }
+.showcase .v-canvas img { opacity: 1; transition: scale 1.2s cubic-bezier(.2,.7,.2,1); }
+.showcase:hover { border-color: var(--select); }
+.showcase:hover .v-canvas img { scale: 1.025; }
+
+#atmos {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: .07;
+  mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 
 .marquee {
   margin: 0 calc(var(--g) * -1);
@@ -428,6 +450,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--panel);
 }
 .d-line { font-size: 17px; font-weight: 500; }
+.cuts h3 { color: var(--muted); font-weight: 400; margin: 0 0 10px; }
+.cut-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cut-row button {
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--panel-2);
+  outline: 1px solid var(--line);
+  outline-offset: 2px;
+  transition: outline-color .2s;
+}
+.cut-row button:hover { outline-color: var(--muted); }
+.cut-row button[aria-pressed="true"] { outline-color: var(--select); }
+.cut-row img { height: 100%; object-fit: cover; }
 .props dl { border-top: 1px solid var(--line); }
 .props dl div {
   display: grid;
